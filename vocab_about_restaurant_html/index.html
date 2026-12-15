@@ -341,7 +341,7 @@
       display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
     }
     .pic-thumb svg { width: 100%; height: 100%; }
-    .meaning-text { font-size: 0.9rem; font-weight: 600; line-height: 1.38; }
+    .meaning-text { font-size: 0.92rem; font-weight: 600; line-height: 1.38; }
     .round-complete-banner {
       margin-top: 18px; padding: 16px 18px; border-radius: 16px;
       background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%);
@@ -455,7 +455,7 @@
     ];
 
     // =========================================================
-    // 1. Vocabulary Data (26 entries aligned to 3:4 original image)
+    // 1. Vocabulary Data (A2 Concise Meanings: 5–6 words)
     // =========================================================
     const VOCAB = [
       {
@@ -470,7 +470,7 @@
       {
         id: "beverage", num: 2, word: "beverage", pos: "n.", ipa: "/ˈbev.ər.ɪdʒ/",
         syllables: ["bev", "er", "age"],
-        meaning: "A drink of any kind, such as tea, juice, or coffee", meaningZh: "飲品／飲料",
+        meaning: "A hot or cold drink", meaningZh: "飲品／飲料",
         template: "Every lunch set includes a hot or cold {target}, such as {clue}coffee, tea, or orange juice{/clue}.",
         exampleZh: "每份午餐套餐都附送一款熱飲或冷飲，例如咖啡、茶或橙汁。",
         xPct: 60, yPct: 40.5, hasOriginalLabel: false,
@@ -479,7 +479,7 @@
       {
         id: "a_la_carte", num: 3, word: "a la carte", accept: ["a la carte", "à la carte"], pos: "adj. / adv.", ipa: "/ˌɑː.lɑːˈkɑːt/",
         syllables: ["a", " ", "la", " ", "carte"],
-        meaning: "Ordering individual dishes separately from the menu instead of a set meal", meaningZh: "單點（非套餐）",
+        meaning: "Order single dishes, not a set", meaningZh: "單點（非套餐）",
         template: "Instead of a fixed set meal, we chose {target} to {clue}order each dish separately from the menu{/clue}.",
         exampleZh: "我們沒有點固定套餐，而是選擇了單點，在餐牌上逐道菜分開點。",
         xPct: 33.5, yPct: 19, hasOriginalLabel: true,
@@ -488,7 +488,7 @@
       {
         id: "meal", num: 4, word: "meal", pos: "n.", ipa: "/miːl/",
         syllables: ["meal"],
-        meaning: "An occasion when food is eaten, such as breakfast, lunch, or dinner", meaningZh: "一餐／膳食",
+        meaning: "Food you eat at one time", meaningZh: "一餐／膳食",
         template: "Having a warm family {target} together at {clue}breakfast, lunch, or dinner{/clue} makes everyone happy.",
         exampleZh: "一家人在早餐、午餐或晚餐時一起享用溫暖的一餐，令大家都十分開心。",
         xPct: 16, yPct: 45, hasOriginalLabel: true,
@@ -497,7 +497,7 @@
       {
         id: "menu", num: 5, word: "menu", pos: "n.", ipa: "/ˈmen.juː/",
         syllables: ["men", "u"],
-        meaning: "A printed list of food and drinks available to order", meaningZh: "餐牌／菜單",
+        meaning: "A list of food and drinks", meaningZh: "餐牌／菜單",
         template: "We opened the {target} to {clue}read the list of dishes and prices{/clue} before ordering.",
         exampleZh: "我們在點餐前先打開餐牌，查看菜式清單與價錢。",
         xPct: 61, yPct: 64.5, hasOriginalLabel: false,
@@ -506,7 +506,7 @@
       {
         id: "brunch", num: 6, word: "brunch", pos: "n.", ipa: "/brʌntʃ/",
         syllables: ["brunch"],
-        meaning: "A late morning meal that combines breakfast and lunch", meaningZh: "早午餐",
+        meaning: "A late breakfast and lunch meal", meaningZh: "早午餐",
         template: "On Sundays, many people wake up late and enjoy {target}, a {clue}meal combining breakfast and lunch{/clue}.",
         exampleZh: "星期日許多人會晚一點起床，然後享用結合早餐和午餐的早午餐。",
         xPct: 82, yPct: 51, hasOriginalLabel: true,
@@ -515,7 +515,7 @@
       {
         id: "dining", num: 7, word: "dining", pos: "n. / adj.", ipa: "/ˈdaɪ.nɪŋ/",
         syllables: ["din", "ing"],
-        meaning: "The activity of eating a meal, especially in a restaurant", meaningZh: "用膳／進餐",
+        meaning: "Eating a meal in a restaurant", meaningZh: "用膳／進餐",
         template: "This restaurant has a quiet {target} area with soft music for {clue}eating a relaxing meal{/clue}.",
         exampleZh: "這間餐廳設有安靜的用膳區，並播放柔和音樂，讓客人輕鬆進餐。",
         xPct: 45.5, yPct: 46, hasOriginalLabel: false,
@@ -524,7 +524,7 @@
       {
         id: "diner", num: 8, word: "diner", pos: "n.", ipa: "/ˈdaɪ.nər/",
         syllables: ["din", "er"],
-        meaning: "A person who is eating a meal in a restaurant", meaningZh: "用膳者／食客",
+        meaning: "A person eating at a restaurant", meaningZh: "用膳者／食客",
         template: "Every {target} {clue}eating at the restaurant{/clue} praised the fresh seafood.",
         exampleZh: "每位在餐廳進食的食客都稱讚這裏的新鮮海鮮。",
         xPct: 45.5, yPct: 50, hasOriginalLabel: true,
@@ -533,7 +533,7 @@
       {
         id: "dinner", num: 9, word: "dinner", pos: "n.", ipa: "/ˈdɪn.ər/",
         syllables: ["din", "ner"],
-        meaning: "The main meal of the day, usually eaten in the evening", meaningZh: "晚餐",
+        meaning: "The big meal eaten at night", meaningZh: "晚餐",
         template: "Our family went to a nice restaurant for {target} at {clue}seven o'clock in the evening{/clue}.",
         exampleZh: "我們一家人在晚上七時到一間不錯的餐廳吃晚餐。",
         xPct: 45.5, yPct: 54, hasOriginalLabel: false,
@@ -542,7 +542,7 @@
       {
         id: "pay_the_tips", num: 10, word: "pay the tips", pos: "v. phr.", ipa: "/peɪ ðə tɪps/",
         syllables: ["pay", " ", "the", " ", "tips"],
-        meaning: "To give extra money to restaurant staff to thank them for good service", meaningZh: "付小費／給貼士",
+        meaning: "Give extra money for good service", meaningZh: "付小費／給貼士",
         template: "Because the service was friendly and fast, we decided to {target} as {clue}extra money to thank the staff{/clue}.",
         exampleZh: "由於服務親切又迅速，我們決定給小費，作為額外金錢感謝職員。",
         xPct: 81.5, yPct: 33.5, hasOriginalLabel: false,
@@ -551,7 +551,7 @@
       {
         id: "check_the_bill", num: 11, word: "check the bill", pos: "v. phr.", ipa: "/tʃek ðə bɪl/",
         syllables: ["check", " ", "the", " ", "bill"],
-        meaning: "To look carefully at the total amount of money to pay before paying", meaningZh: "核對帳單",
+        meaning: "Read the prices before you pay", meaningZh: "核對帳單",
         template: "After finishing our meal, my father always remembers to {target} to {clue}make sure all prices and totals are correct{/clue}.",
         exampleZh: "吃完飯後，爸爸總會記得核對帳單，確保所有價錢和總額正確無誤。",
         xPct: 73, yPct: 37.5, hasOriginalLabel: true,
@@ -560,7 +560,7 @@
       {
         id: "cashier", num: 12, word: "cashier", pos: "n.", ipa: "/kæʃˈɪər/",
         syllables: ["cash", "ier"],
-        meaning: "The person in a restaurant who receives payments from customers", meaningZh: "收銀員",
+        meaning: "A person who takes your money", meaningZh: "收銀員",
         template: "Before leaving, we walked to the counter and paid the {target}, who {clue}collects the money and gives change{/clue}.",
         exampleZh: "離開前，我們走到櫃檯向收錢和找贖的收銀員付款。",
         xPct: 91, yPct: 40, hasOriginalLabel: true,
@@ -569,7 +569,7 @@
       {
         id: "waiter", num: 13, word: "waiter", pos: "n.", ipa: "/ˈweɪ.tər/",
         syllables: ["wai", "ter"],
-        meaning: "A man whose job is to serve food and drinks at tables", meaningZh: "男侍應",
+        meaning: "A man who serves food", meaningZh: "男侍應",
         template: "The polite {target} wore a smart bow tie and {clue}took our food order at the table{/clue}.",
         exampleZh: "那位有禮貌的男侍應戴著整齊的領結，在餐桌旁為我們點餐。",
         xPct: 34, yPct: 60, hasOriginalLabel: false,
@@ -578,7 +578,7 @@
       {
         id: "waitress", num: 14, word: "waitress", pos: "n.", ipa: "/ˈweɪ.trəs/",
         syllables: ["wai", "tress"],
-        meaning: "A woman whose job is to serve food and drinks at tables", meaningZh: "女侍應",
+        meaning: "A woman who serves food", meaningZh: "女侍應",
         template: "The friendly {target} smiled warmly as she {clue}carried the tray of drinks to our table{/clue}.",
         exampleZh: "那位親切的女侍應微笑著，把一盤飲品端到我們的餐桌。",
         xPct: 49.5, yPct: 35.5, hasOriginalLabel: true,
@@ -587,7 +587,7 @@
       {
         id: "chef", num: 15, word: "chef", pos: "n.", ipa: "/ʃef/",
         syllables: ["chef"],
-        meaning: "A trained professional cook in a restaurant kitchen", meaningZh: "廚師／主廚",
+        meaning: "A cook in a restaurant kitchen", meaningZh: "廚師／主廚",
         template: "The head {target} wore a tall white hat and {clue}cooked our steak in the kitchen{/clue}.",
         exampleZh: "主廚戴著高高的白色廚師帽，在廚房為我們烹調牛排。",
         xPct: 52.5, yPct: 21.5, hasOriginalLabel: true,
@@ -596,7 +596,7 @@
       {
         id: "utensils", num: 16, word: "utensils", pos: "n. pl.", ipa: "/juːˈten.səlz/",
         syllables: ["u", "ten", "sils"],
-        meaning: "Tools used for cooking or eating, such as ladles, tongs, and spatulas", meaningZh: "食具／煮食用具",
+        meaning: "Tools used for cooking or eating", meaningZh: "食具／煮食用具",
         template: "Kitchen {target} such as {clue}ladles, tongs, and spatulas{/clue} help cooks prepare food easily.",
         exampleZh: "湯勺、食物夾和鍋鏟等煮食用具能幫助廚師輕鬆準備食物。",
         xPct: 80.5, yPct: 20.5, hasOriginalLabel: false,
@@ -605,7 +605,7 @@
       {
         id: "cutlery", num: 17, word: "cutlery", pos: "n.", ipa: "/ˈkʌt.lər.i/",
         syllables: ["cut", "ler", "y"],
-        meaning: "Knives, forks, and spoons used for eating food", meaningZh: "餐具（刀、叉、匙羹）",
+        meaning: "Knives, forks, and spoons for eating", meaningZh: "餐具（刀、叉、匙羹）",
         template: "The {clue}table was neatly set with clean plates{/clue} and silver {target}.",
         exampleZh: "餐桌上整齊地擺放了乾淨的碟子和銀色餐具（刀叉匙羹）。",
         xPct: 74, yPct: 93, hasOriginalLabel: true,
@@ -614,7 +614,7 @@
       {
         id: "napkin", num: 18, word: "napkin", pos: "n.", ipa: "/ˈnæp.kɪn/",
         syllables: ["nap", "kin"],
-        meaning: "A piece of cloth or paper used to wipe your mouth and hands while eating", meaningZh: "餐巾",
+        meaning: "Paper or cloth to wipe mouth", meaningZh: "餐巾",
         template: "I placed a clean paper {target} on my lap and used it to {clue}wipe my mouth and hands{/clue}.",
         exampleZh: "我把一張乾淨的紙餐巾放在膝上，用來擦拭嘴巴和雙手。",
         xPct: 16.5, yPct: 72, hasOriginalLabel: false,
@@ -623,7 +623,7 @@
       {
         id: "gourmet", num: 19, word: "gourmet", pos: "adj. / n.", ipa: "/ˈɡʊə.meɪ/",
         syllables: ["gour", "met"],
-        meaning: "High-quality, carefully prepared food (or an expert in fine food)", meaningZh: "美食的／高級美食",
+        meaning: "Very good, special restaurant food", meaningZh: "美食的／高級美食",
         template: "This five-star restaurant is famous for its {target} dishes made with {clue}the finest quality ingredients and expert cooking{/clue}.",
         exampleZh: "這間五星級餐廳以採用最優質食材和精湛廚藝烹製的高級美食而聞名。",
         xPct: 81.5, yPct: 62, hasOriginalLabel: true,
@@ -632,7 +632,7 @@
       {
         id: "ingredients", num: 20, word: "ingredients", pos: "n. pl.", ipa: "/ɪnˈɡriː.di.ənts/",
         syllables: ["in", "gre", "di", "ents"],
-        meaning: "The individual foods or items combined to make a dish", meaningZh: "食材／材料",
+        meaning: "Foods mixed to make a dish", meaningZh: "食材／材料",
         template: "Fresh tomatoes, garlic, and olive oil are the main {target} {clue}used to cook this pasta sauce{/clue}.",
         exampleZh: "新鮮番茄、蒜頭和橄欖油是烹調這款意粉醬汁的主要食材。",
         xPct: 55, yPct: 30, hasOriginalLabel: true,
@@ -641,7 +641,7 @@
       {
         id: "main_course", num: 21, word: "main course", pos: "n.", ipa: "/ˌmeɪn ˈkɔːs/",
         syllables: ["main", " ", "course"],
-        meaning: "The largest and most important dish of a meal", meaningZh: "主菜",
+        meaning: "The biggest dish of a meal", meaningZh: "主菜",
         template: "After our soup starter, we had grilled salmon for the {target}, the {clue}largest and central dish of the meal{/clue}.",
         exampleZh: "喝完餐湯頭盤後，我們享用了烤三文魚作主菜——整頓飯最重要的一道菜。",
         xPct: 51, yPct: 86.5, hasOriginalLabel: true,
@@ -650,7 +650,7 @@
       {
         id: "starters", num: 22, word: "starters", pos: "n. pl.", ipa: "/ˈstɑː.təz/",
         syllables: ["star", "ters"],
-        meaning: "Small dishes served at the beginning of a meal before the main dish", meaningZh: "頭盤／前菜",
+        meaning: "Small dishes eaten before main food", meaningZh: "頭盤／前菜",
         template: "We ordered garlic bread and soup as {target} to {clue}begin our dinner before the main dishes arrived{/clue}.",
         exampleZh: "我們點了蒜蓉包和餐湯作為頭盤，在主菜送到前先開始晚餐。",
         xPct: 21, yPct: 85, hasOriginalLabel: true,
@@ -659,7 +659,7 @@
       {
         id: "dessert", num: 23, word: "dessert", pos: "n.", ipa: "/dɪˈzɜːt/",
         syllables: ["des", "sert"],
-        meaning: "Sweet food eaten at the end of a meal", meaningZh: "甜品",
+        meaning: "Sweet food eaten after a meal", meaningZh: "甜品",
         template: "At the {clue}end of the meal{/clue}, she ordered {clue}sweet chocolate cake{/clue} for {target}.",
         exampleZh: "在用餐結束時，她點了香甜的朱古力蛋糕作為甜品。",
         xPct: 90, yPct: 82, hasOriginalLabel: true,
@@ -668,7 +668,7 @@
       {
         id: "side_dish", num: 24, word: "side dish", pos: "n.", ipa: "/ˈsaɪd ˌdɪʃ/",
         syllables: ["side", " ", "dish"],
-        meaning: "A smaller portion of food served alongside the main course", meaningZh: "配菜",
+        meaning: "Small dish served with main food", meaningZh: "配菜",
         template: "I ordered roast chicken as my main meal and chose French fries as a {target} to {clue}eat alongside the main plate{/clue}.",
         exampleZh: "我點了烤雞作主菜，並選了炸薯條作為配菜，伴隨主菜一起吃。",
         xPct: 71.5, yPct: 74, hasOriginalLabel: true,
@@ -677,7 +677,7 @@
       {
         id: "take_the_order", num: 25, word: "take the order", pos: "v. phr.", ipa: "/teɪk ðə ˈɔː.dər/",
         syllables: ["take", " ", "the", " ", "or", "der"],
-        meaning: "To write down what customers want to eat and drink", meaningZh: "落單／替客人點餐",
+        meaning: "Write down what guests want", meaningZh: "落單／替客人點餐",
         template: "When we were ready to choose our food, the waiter came with a notepad to {target} and {clue}write down what we wanted to eat{/clue}.",
         exampleZh: "當我們準備好點菜時，侍應拿著記事簿走過來落單，記下我們想吃的食物。",
         xPct: 36, yPct: 66.5, hasOriginalLabel: true,
@@ -686,7 +686,7 @@
       {
         id: "make_a_reservation", num: 26, word: "make a reservation", pos: "v. phr.", ipa: "/meɪk ə ˌrez.əˈveɪ.ʃən/",
         syllables: ["make", " ", "a", " ", "res", "er", "va", "tion"],
-        meaning: "To book a table in advance before going to a restaurant", meaningZh: "預訂座位",
+        meaning: "Book a table before you go", meaningZh: "預訂座位",
         template: "Because the restaurant is always full on Friday nights, you should {target} to {clue}book a table in advance{/clue}.",
         exampleZh: "由於這間餐廳星期五晚上總是座無虛席，你應該預先訂位。",
         xPct: 15.5, yPct: 36.5, hasOriginalLabel: true,
@@ -745,7 +745,6 @@
       }
     };
 
-    // Auto-detect restaurant.jpg/.png in same folder when published
     function autoProbeFolderImages() {
       if (state.originalImageSrc) return;
       let idx = 0;
@@ -1568,7 +1567,7 @@
               <div>
                 <span class="level-badge lvl-1">Level 1 · Warm-up</span>
                 <h3 style="font-size:1.15rem; margin-bottom:6px;">🧩 Picture–Meaning Matching</h3>
-                <p style="font-size:0.88rem; color:var(--muted);">圖片與字義配對：Match English restaurant words with pictures and meanings.</p>
+                <p style="font-size:0.88rem; color:var(--muted);">圖片與字義配對：Match English restaurant words with pictures and A2 meanings.</p>
               </div>
               <div class="btn btn-success" style="width:100%;">Start Level 1 →</div>
             </button>
