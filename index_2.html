@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Describing a restaurant: food, service and environment</title>
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --surface: #ffffff;
+      --surface-soft: #fdf3e7;
+      --primary: #9b2c2c;
+      --primary-dark: #742020;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --clue-yellow: #fef08a;
+      --clue-border: #eab308;
+      --clue-text: #713f12;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #eadbc8;
+      --shadow: 0 8px 24px rgba(120, 60, 20, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at top right, #fef3c7 0%, var(--bg) 42%, #fff8f1 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom, 24px);
+    }
+
+    button, input, select { font-family: inherit; touch-action: manipulation; }
+
+    .app-shell { max-width: 1080px; margin: 0 auto; padding: 14px 14px 48px; }
+
+    /* Top Header Banner (Orange-Yellow) */
+    .top-header {
+      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 55%, #fbbf24 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.26);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-area { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(120, 53, 15, 0.22);
+      display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .brand-title h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-shadow: 0 1px 2px rgba(120, 53, 15, 0.28);
+    }
+    .brand-title p {
+      font-size: 0.78rem;
+      opacity: 0.95;
+      text-shadow: 0 1px 2px rgba(120, 53, 15, 0.2);
+    }
+
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-btn, .voice-select, .sync-pill {
+      background: rgba(120, 53, 15, 0.24);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      padding: 6px 11px; min-height: 36px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .header-btn { cursor: pointer; }
+    .voice-select { max-width: 175px; outline: none; cursor: pointer; }
+    .voice-select option { color: var(--text); background: #fff; }
+
+    /* Quick Nav Bar */
+    .quick-nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 14px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 8px 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .quick-nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-pill {
+      border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text);
+      border-radius: 10px; padding: 7px 12px; min-height: 38px; font-size: 0.84rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover { border-color: var(--accent); }
+    .nav-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .user-chip { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+
+    /* Speed Control Pills */
+    .speed-pills {
+      display: inline-flex; align-items: center; gap: 3px; background: #fff;
+      border: 1.5px solid var(--border); padding: 2px 5px; border-radius: 999px; flex-wrap: wrap;
+    }
+    .speed-label { font-size: 0.74rem; font-weight: 800; color: var(--muted); padding: 0 4px; }
+    .speed-btn {
+      border: none; background: transparent; color: var(--text); font-size: 0.76rem;
+      font-weight: 800; padding: 4px 8px; min-height: 28px; border-radius: 999px; cursor: pointer;
+    }
+    .speed-btn:hover { background: var(--surface-soft); }
+    .speed-btn.active { background: var(--primary); color: #fff; }
+
+    /* Login Card */
+    .login-wrap {
+      max-width: 440px; margin: 20px auto; background: var(--surface);
+      border: 2px solid var(--border); border-radius: 24px; padding: 26px 22px; box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+    .form-control {
+      width: 100%; padding: 11px 13px; min-height: 46px; font-size: 16px;
+      border: 2px solid #cbd5e1; border-radius: 12px; outline: none; background: #fff; color: var(--text);
+    }
+    .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(155,44,44,0.12); }
+
+    /* Home Landing */
+    .home-hero { text-align: center; max-width: 680px; margin: 4px auto 18px; }
+    .home-hero h2 { font-size: 1.45rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .home-hero p { font-size: 0.94rem; color: var(--muted); }
+
+    .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1020px; margin: 0 auto; }
+    .home-card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 22px;
+      padding: 22px 20px; box-shadow: var(--shadow); cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px; text-align: left;
+    }
+    .home-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .home-card-icon {
+      width: 54px; height: 54px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 10px;
+    }
+    .home-card.study .home-card-icon { background: #fef3c7; }
+    .home-card.practice .home-card-icon { background: #fee2e2; }
+    .home-card.progress .home-card-icon { background: #dcfce7; }
+    .home-card h3 { font-size: 1.2rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .home-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Practice Level Menu */
+    .level-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+    .level-card {
+      background: #fff; border: 2px solid var(--border); border-radius: 20px; padding: 20px 18px;
+      cursor: pointer; transition: all 0.16s ease; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 14px; text-align: left;
+    }
+    .level-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .level-card.mistake-card { border-color: #fca5a5; background: linear-gradient(135deg, #fff5f5 0%, #fffbeb 100%); }
+    .level-badge {
+      display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 4px 10px;
+      border-radius: 999px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .lvl-1 { background: #dcfce7; color: #166534; }
+    .lvl-2 { background: #fef3c7; color: #92400e; }
+    .lvl-3 { background: #fee2e2; color: #991b1b; }
+    .lvl-m { background: #9b2c2c; color: #fff; }
+
+    /* Panels & Buttons */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 18px 20px; box-shadow: var(--shadow); }
+    .panel-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .panel-header h2 { font-size: 1.15rem; color: var(--primary-dark); }
+    .panel-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; font-weight: 500; }
+
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 16px; min-height: 44px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover:not(:disabled) { background: #b45309; }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover:not(:disabled) { background: #f8e8d4; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 7px 12px; min-height: 36px; font-size: 0.82rem; border-radius: 10px; }
+
+    .spotlight-card {
+      background: linear-gradient(180deg, #fff 0%, #fffaf2 100%);
+      border: 2px solid var(--border); border-radius: 18px; padding: 18px;
+      max-width: 760px; margin: 0 auto;
+    }
+
+    .word-dots {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px;
+    }
+    .word-dot-btn {
+      min-width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border);
+      background: #fff; font-size: 0.78rem; font-weight: 800; cursor: pointer; color: var(--muted);
+    }
+    .word-dot-btn.learning { background: var(--accent-soft); color: #92400e; border-color: #fcd34d; }
+    .word-dot-btn.mastered { background: var(--success-bg); color: var(--success); border-color: #86efac; }
+    .word-dot-btn.mistake { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+    .word-dot-btn.current { outline: 2.5px solid var(--primary); outline-offset: 1px; color: var(--primary-dark); }
+
+    /* Clues, Syllables & Translation */
+    mark.clue-highlight {
+      background: var(--clue-yellow); color: var(--clue-text);
+      padding: 1px 6px; border-radius: 6px; border-bottom: 2px solid var(--clue-border); font-weight: 700;
+    }
+    .highlight-word {
+      color: var(--primary); font-weight: 800; text-decoration: underline;
+      text-decoration-color: #d97706; text-underline-offset: 3px;
+    }
+    .sentence-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .translate-btn {
+      background: var(--info-bg); color: var(--info); border: 1.5px solid #bfdbfe; border-radius: 10px;
+      padding: 5px 10px; min-height: 34px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .translate-btn.open { background: #dbeafe; border-color: #60a5fa; }
+    .zh-box {
+      margin-top: 8px; padding: 8px 12px; border-radius: 10px;
+      background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e; font-size: 0.9rem; font-weight: 600;
+    }
+
+    .syllable-wrap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    .syl-pill { display: inline-block; padding: 3px 10px; border-radius: 8px; font-weight: 800; border: 1.5px solid transparent; }
+    .syl-dot { color: #94a3b8; font-weight: 900; }
+    .syl-space { width: 10px; display: inline-block; }
+    .syl-c0 { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .syl-c1 { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .syl-c2 { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .syl-c3 { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .syl-c4 { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .syl-c5 { background: #fce7f3; color: #9d174d; border-color: #f9a8d4; }
+
+    /* Matching (Level 1) */
+    .set-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .match-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; background: var(--surface-soft); padding: 10px 14px;
+      border-radius: 14px; border: 1px solid var(--border);
+    }
+    .match-stats { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; font-weight: 700; }
+    .mobile-selection-hint {
+      display: none; background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      border-radius: 12px; padding: 8px 12px; font-size: 0.84rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .match-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px; }
+    .match-col-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 800; margin-bottom: 8px; }
+    .match-list { display: flex; flex-direction: column; gap: 9px; }
+    .match-card {
+      background: #fff; border: 2px solid var(--border); border-radius: 14px; padding: 10px 12px;
+      cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 70px; user-select: none;
+    }
+    .match-card.selected { border-color: var(--primary); background: #fff5f5; box-shadow: 0 0 0 3px rgba(155,44,44,0.14); }
+    .match-card.matched { border-color: #86efac; background: var(--success-bg); color: #14532d; cursor: default; opacity: 0.86; }
+    .match-card.wrong { border-color: var(--danger); background: var(--danger-bg); animation: shake 0.35s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
+    .word-card-main { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .word-title { font-size: 1.02rem; font-weight: 800; }
+    .mini-speak-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-soft); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0;
+    }
+    .pic-thumb {
+      width: 72px; height: 56px; border-radius: 12px; background: #fff9f0; border: 1px solid #f2e1cb;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+    }
+    .pic-thumb svg { width: 100%; height: 100%; }
+    .meaning-text { font-size: 0.92rem; font-weight: 600; line-height: 1.38; }
+    .round-complete-banner {
+      margin-top: 16px; padding: 14px 18px; border-radius: 16px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #fefce8 100%);
+      border: 2px solid #86efac; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    /* Practice Card (Level 2, Level 3, Mistake Booster) */
+    .practice-card {
+      max-width: 740px; margin: 0 auto; background: linear-gradient(180deg, #fff 0%, #fffaf2 100%);
+      border: 2px solid var(--border); border-radius: 20px; padding: 20px;
+    }
+    .progress-bar-wrap { width: 100%; height: 10px; background: #f1e4d3; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s ease; }
+    .sound-prompt-area { background: #fff; border: 2px dashed #e2c6a8; border-radius: 16px; padding: 16px 14px; text-align: center; margin-bottom: 14px; }
+    .sound-big-btn {
+      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+      color: #fff; border: none; border-radius: 999px; padding: 11px 22px; min-height: 46px;
+      font-size: 0.98rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.25);
+    }
+    .dictation-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 0.98rem; font-weight: 700; }
+    .spelling-input {
+      width: 280px; max-width: 100%; padding: 10px 14px; min-height: 46px; font-size: 16px;
+      font-weight: 700; letter-spacing: 0.04em; text-align: center; border: 2px solid #cbd5e1;
+      border-radius: 12px; outline: none; background: #fff; color: var(--text);
+    }
+    .spelling-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(155,44,44,0.14); }
+    .blank-clue-token {
+      display: inline-block; background: #fff; border: 2px dashed var(--primary); color: var(--primary-dark);
+      padding: 1px 8px; border-radius: 8px; font-weight: 800; letter-spacing: 0.06em; margin: 0 3px;
+    }
+    .blank-sentence-box { background: #fff; border: 2px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .hint-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+    .hint-reveal-box {
+      background: var(--accent-soft); border: 1px solid #fcd34d; color: #78350f;
+      border-radius: 12px; padding: 10px 14px; font-size: 0.9rem; text-align: center; margin-bottom: 12px;
+    }
+    .feedback-box { border-radius: 14px; padding: 14px; margin-top: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .feedback-box.ok { background: var(--success-bg); border: 1.5px solid #86efac; color: #14532d; }
+    .feedback-box.err { background: var(--danger-bg); border: 1.5px solid #fca5a5; color: #7f1d1d; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: #92400e; }
+
+    /* A1-Friendly Progress Dashboard (Orange-Yellow Action Banner) */
+    .a1-banner {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .a1-traffic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .traffic-card {
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid var(--border);
+      text-align: center;
+      background: #fff;
+    }
+    .traffic-card.green { background: #f0fdf4; border-color: #86efac; }
+    .traffic-card.yellow { background: #fffbeb; border-color: #fcd34d; }
+    .traffic-card.red { background: #fef2f2; border-color: #fca5a5; }
+    .traffic-num { font-size: 1.8rem; font-weight: 900; line-height: 1.1; margin: 4px 0; }
+    .traffic-title { font-size: 0.92rem; font-weight: 800; }
+    .traffic-sub { font-size: 0.78rem; color: var(--muted); }
+
+    .viz-row { display: grid; grid-template-columns: 0.85fr 1.35fr; gap: 16px; margin-bottom: 16px; }
+    .viz-box { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 16px; }
+    .viz-box h3 { font-size: 0.96rem; color: var(--primary-dark); margin-bottom: 10px; }
+
+    .bar-row { margin-bottom: 11px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; margin-bottom: 3px; gap: 8px; }
+    .bar-explain { font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .bar-track { height: 13px; background: #f1e4d3; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    .mastery-legend {
+      display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .mastery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+    .mastery-chip {
+      border-radius: 12px; padding: 9px 11px; border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; background: #fff;
+    }
+    .mastery-chip.mastered { background: var(--success-bg); border-color: #86efac; color: #14532d; }
+    .mastery-chip.learning { background: var(--accent-soft); border-color: #fcd34d; color: #78350f; }
+    .mastery-chip.mistake { background: var(--danger-bg); border-color: #fca5a5; color: #7f1d1d; }
+
+    .table-scroll { width: 100%; overflow-x: auto; }
+    .summary-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88rem; min-width: 440px; }
+    .summary-table th, .summary-table td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .summary-table th { background: var(--surface-soft); font-weight: 800; color: var(--primary-dark); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.86rem;
+      font-weight: 600; opacity: 0; transition: all 0.25s ease; z-index: 999; pointer-events: none;
+      max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 860px) {
+      .home-grid, .level-grid, .viz-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: 10px 10px 36px; }
+      .top-header { padding: 12px 14px; border-radius: 16px; }
+      .brand-title h1 { font-size: 0.96rem; }
+      .panel { padding: 14px 12px; border-radius: 16px; }
+      .match-grid, .a1-traffic-grid { grid-template-columns: 1fr; }
+      .mobile-selection-hint { display: block; }
+      .practice-card { padding: 14px 12px; }
+      .spelling-input { width: 100%; }
+      .voice-select { max-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-area">
+        <div class="brand-badge" aria-hidden="true">🍽️</div>
+        <div class="brand-title">
+          <h1>Describing a restaurant: food, service and environment</h1>
+          <p>F.4 English · Study Word Cards, Practise &amp; Fix Mistakes</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <span class="sync-pill" id="cloudSyncPill">💾 Local Save</span>
+        <select class="voice-select" id="voiceSelect" aria-label="Select English voice">
+          <option value="auto">🗣️ Voice: Natural Auto</option>
+        </select>
+        <button class="header-btn" id="sfxToggleBtn" type="button">🔊 SFX: On</button>
+      </div>
+    </header>
+
+    <div id="quickNavMount"></div>
+    <main id="appMain"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================
+    // 1. GOOGLE APPS SCRIPT CLOUD SYNC URL
+    // =========================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCf4vrKyrPby9UNxKG10UFM03iDU9yRsFq5UPJRVjpVIWEkb1iUlcOeq2aclI_LEgf/exec";
+
+    // =========================================================
+    // 2. INLINE SVG ILLUSTRATIONS (19 crisp visuals)
+    // =========================================================
+    function svgWrap(inner) {
+      return `<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+    }
+
+    // =========================================================
+    // 3. VOCABULARY DATA (19 Entries + PPT Sentences & Context Clues)
+    // =========================================================
+    const VOCAB = [
+      {
+        id: "spectacular",
+        num: 1,
+        picNum: 1,
+        word: "spectacular",
+        syllables: ["spec", "tac", "u", "lar"],
+        meaning: "amazing and wonderful to see",
+        meaningZh: "壯觀的；令人驚嘆的",
+        template: "The {clue}view of the city lights{/clue} from the rooftop restaurant was {clue}amazing{/clue} and truly {target}.",
+        exampleZh: "從天台餐廳望出去的城市燈海景色非常驚豔，實在壯觀。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#0f172a"/>
+          <circle cx="96" cy="18" r="8" fill="#fde047"/>
+          <circle cx="24" cy="14" r="1.5" fill="#fff"/><circle cx="52" cy="10" r="1.5" fill="#fff"/><circle cx="72" cy="20" r="1.2" fill="#fff"/>
+          <rect x="10" y="34" width="14" height="36" fill="#334155"/><rect x="13" y="38" width="3" height="3" fill="#fde047"/><rect x="18" y="45" width="3" height="3" fill="#fde047"/>
+          <rect x="28" y="24" width="18" height="46" fill="#475569"/><rect x="32" y="29" width="4" height="4" fill="#38bdf8"/><rect x="38" y="37" width="4" height="4" fill="#fde047"/><rect x="32" y="45" width="4" height="4" fill="#fde047"/>
+          <rect x="50" y="18" width="18" height="52" fill="#334155"/><rect x="54" y="24" width="4" height="4" fill="#fde047"/><rect x="60" y="32" width="4" height="4" fill="#38bdf8"/><rect x="54" y="42" width="4" height="4" fill="#fde047"/>
+          <rect x="74" y="30" width="16" height="40" fill="#475569"/><rect x="78" y="35" width="3" height="3" fill="#fde047"/><rect x="83" y="42" width="3" height="3" fill="#fde047"/>
+          <rect x="94" y="40" width="16" height="30" fill="#334155"/>
+          <rect x="0" y="68" width="120" height="22" fill="#1e3a8a"/>
+          <line x1="15" y1="75" x2="35" y2="75" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+          <line x1="55" y1="78" x2="80" y2="78" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="4" y1="62" x2="116" y2="62" stroke="#cbd5e1" stroke-width="2.5"/>
+        `)
+      },
+      {
+        id: "luxurious",
+        num: 2,
+        picNum: 2,
+        word: "luxurious",
+        syllables: ["lux", "u", "ri", "ous"],
+        meaning: "very rich, fancy, and expensive",
+        meaningZh: "豪華的；奢華的",
+        template: "Everything in this 5-star hotel restaurant is {clue}expensive, elegant{/clue}, and {target}, with {clue}gold plates and crystal glasses{/clue}.",
+        exampleZh: "這間五星級酒店餐廳裡的一切都昂貴、高雅又奢華，用上金碟和水晶杯。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fefce8"/>
+          <line x1="60" y1="0" x2="60" y2="16" stroke="#b45309" stroke-width="3"/>
+          <path d="M35 28 Q60 12 85 28" fill="none" stroke="#d97706" stroke-width="3"/>
+          <circle cx="38" cy="24" r="4" fill="#fde047" stroke="#d97706"/><circle cx="60" cy="18" r="5" fill="#fde047" stroke="#d97706"/><circle cx="82" cy="24" r="4" fill="#fde047" stroke="#d97706"/>
+          <rect x="26" y="54" width="68" height="26" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+          <path d="M26 54 H94 L88 68 Q60 74 32 68 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <rect x="14" y="46" width="14" height="34" rx="4" fill="#9f1239"/>
+          <rect x="92" y="46" width="14" height="34" rx="4" fill="#9f1239"/>
+          <circle cx="60" cy="48" r="6" fill="#fbbf24"/>
+          <path d="M98 14 L100 19 L105 21 L100 23 L98 28 L96 23 L91 21 L96 19 Z" fill="#f59e0b"/>
+        `)
+      },
+      {
+        id: "romantic",
+        num: 3,
+        picNum: 3,
+        word: "romantic",
+        syllables: ["ro", "man", "tic"],
+        meaning: "quiet and lovely for couples",
+        meaningZh: "浪漫的",
+        template: "With {clue}soft music and candles on every table{/clue}, it is a very {target} {clue}place for couples on Valentine's Day{/clue}.",
+        exampleZh: "餐廳播放柔和音樂，每張桌子都點上蠟燭，是情侶慶祝情人節的浪漫好去處。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fff1f2"/>
+          <path d="M26 20 C26 14 34 14 34 20 C34 26 26 30 26 30 C26 30 18 26 18 20 C18 14 26 14 26 20 Z" fill="#fb7185"/>
+          <path d="M92 18 C92 13 98 13 98 18 C98 22 92 25 92 25 C92 25 86 22 86 18 C86 13 92 13 92 18 Z" fill="#f43f5e"/>
+          <rect x="20" y="58" width="80" height="24" rx="4" fill="#fda4af"/>
+          <rect x="55" y="34" width="10" height="24" rx="2" fill="#fff" stroke="#e11d48" stroke-width="1.5"/>
+          <path d="M60 22 Q64 28 60 33 Q56 28 60 22 Z" fill="#f59e0b"/>
+          <path d="M34 40 H44 L41 50 H37 Z" fill="#e0f2fe" stroke="#64748b" stroke-width="1.5"/><line x1="39" y1="50" x2="39" y2="58" stroke="#64748b" stroke-width="1.5"/>
+          <path d="M76 40 H86 L83 50 H79 Z" fill="#e0f2fe" stroke="#64748b" stroke-width="1.5"/><line x1="81" y1="50" x2="81" y2="58" stroke="#64748b" stroke-width="1.5"/>
+        `)
+      },
+      {
+        id: "family-owned",
+        num: 4,
+        picNum: 4,
+        word: "family-owned",
+        accept: ["family-owned", "family owned"],
+        syllables: ["fam", "i", "ly", "-", "owned"],
+        meaning: "run by parents and children",
+        meaningZh: "家庭式經營的",
+        template: "{clue}Grandma started{/clue} this little café forty years ago, and {clue}her children still run{/clue} the {target} business today.",
+        exampleZh: "祖母四十年前創辦了這間小咖啡店，如今她的子女仍然繼續打理這門家庭式經營的生意。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fff7ed"/>
+          <polygon points="14,32 60,8 106,32" fill="#ea580c"/>
+          <rect x="22" y="32" width="76" height="50" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+          <circle cx="42" cy="48" r="8" fill="#fdba74"/><path d="M32 76 C32 62 52 62 52 76" fill="#2563eb"/>
+          <circle cx="78" cy="48" r="8" fill="#fdba74"/><path d="M68 76 C68 62 88 62 88 76" fill="#db2777"/>
+          <circle cx="60" cy="56" r="6" fill="#fed7aa"/><path d="M52 76 C52 65 68 65 68 76" fill="#16a34a"/>
+          <rect x="44" y="18" width="32" height="10" rx="3" fill="#fff"/>
+          <text x="60" y="25" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#9a3412">FAMILY</text>
+        `)
+      },
+      {
+        id: "exotic",
+        num: 5,
+        picNum: 5,
+        word: "exotic",
+        syllables: ["ex", "ot", "ic"],
+        meaning: "unusual and from far away",
+        meaningZh: "充滿異國情調的；奇特的",
+        template: "You can try {clue}unusual dishes from faraway tropical islands{/clue} at this {target} restaurant.",
+        exampleZh: "在這間充滿異國情調的餐廳，你可以品嚐來自遙遠熱帶島嶼的特別菜式。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#ecfdf5"/>
+          <path d="M18 75 Q26 40 12 20 Q34 28 38 46 Q46 22 60 16 Q50 38 40 50" fill="#16a34a"/>
+          <path d="M102 75 Q94 40 108 20 Q86 28 82 46 Q74 22 60 16 Q70 38 80 50" fill="#15803d"/>
+          <ellipse cx="60" cy="64" rx="28" ry="14" fill="#92400e"/>
+          <ellipse cx="60" cy="58" rx="24" ry="8" fill="#fde047"/>
+          <circle cx="52" cy="56" r="4" fill="#ef4444"/><circle cx="64" cy="55" r="4" fill="#f97316"/><circle cx="72" cy="58" r="3" fill="#84cc16"/>
+          <circle cx="60" cy="24" r="8" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+        `)
+      },
+      {
+        id: "busy-and-lively",
+        num: 6,
+        picNum: 6,
+        word: "busy and lively",
+        syllables: ["bus", "y", " ", "and", " ", "live", "ly"],
+        meaning: "full of people and energy",
+        meaningZh: "熱鬧且充滿生氣的",
+        template: "On Saturday nights, the restaurant is {clue}full of people talking, laughing, and having fun{/clue}—it is always {target}.",
+        exampleZh: "每逢星期六晚上，餐廳都坐滿了談天、歡笑和盡情享樂的客人——總是熱鬧又充滿生氣。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#eff6ff"/>
+          <circle cx="24" cy="34" r="8" fill="#60a5fa"/><path d="M12 66 C12 48 36 48 36 66" fill="#3b82f6"/>
+          <circle cx="56" cy="30" r="8" fill="#f472b6"/><path d="M44 64 C44 46 68 46 68 64" fill="#ec4899"/>
+          <circle cx="92" cy="34" r="8" fill="#34d399"/><path d="M80 66 C80 48 104 48 104 66" fill="#10b981"/>
+          <rect x="8" y="64" width="104" height="18" rx="4" fill="#cbd5e1"/>
+          <rect x="20" y="54" width="18" height="10" rx="2" fill="#fff"/>
+          <rect x="52" y="54" width="18" height="10" rx="2" fill="#fff"/>
+          <rect x="84" y="54" width="18" height="10" rx="2" fill="#fff"/>
+          <path d="M36 20 Q42 12 48 20" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M72 18 Q78 10 84 18" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+        `)
+      },
+      {
+        id: "buzzing-and-vibrant",
+        num: 7,
+        picNum: 7,
+        word: "buzzing and vibrant",
+        syllables: ["buzz", "ing", " ", "and", " ", "vi", "brant"],
+        meaning: "exciting with happy noise everywhere",
+        meaningZh: "熙熙攘攘、充滿活力的",
+        template: "With {clue}a live band playing and people dancing near the bar{/clue}, the atmosphere is {target}.",
+        exampleZh: "現場樂隊演奏，加上吧檯旁有人跳舞，餐廳氣氛熙熙攘攘又充滿活力。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fdf4ff"/>
+          <path d="M24 28 V14 L38 10 V24" fill="none" stroke="#a855f7" stroke-width="3"/>
+          <circle cx="21" cy="28" r="4" fill="#a855f7"/><circle cx="35" cy="24" r="4" fill="#a855f7"/>
+          <path d="M84 26 V12 L96 16" fill="none" stroke="#ec4899" stroke-width="3"/>
+          <circle cx="81" cy="26" r="4" fill="#ec4899"/>
+          <polygon points="60,12 64,22 74,22 66,28 69,38 60,32 51,38 54,28 46,22 56,22" fill="#facc15"/>
+          <circle cx="34" cy="54" r="9" fill="#fb923c"/><path d="M20 80 C20 66 48 66 48 80" fill="#f97316"/>
+          <circle cx="86" cy="54" r="9" fill="#38bdf8"/><path d="M72 80 C72 66 100 66 100 80" fill="#0284c7"/>
+          <rect x="52" y="54" width="16" height="22" rx="3" fill="#fde047"/>
+        `)
+      },
+      {
+        id: "warm-and-friendly",
+        num: 8,
+        picNum: 8,
+        word: "warm and friendly",
+        syllables: ["warm", " ", "and", " ", "friend", "ly"],
+        meaning: "kind, welcoming, and caring",
+        meaningZh: "親切友善的",
+        template: "The staff {clue}always smile, remember our names, and make us feel welcome{/clue}; the place is very {target}.",
+        exampleZh: "職員總是面帶笑容、記得我們的名字，讓我們感到賓至如歸；這個地方非常親切友善。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fff7ed"/>
+          <circle cx="60" cy="36" r="18" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <circle cx="54" cy="33" r="2.2" fill="#1e293b"/><circle cx="66" cy="33" r="2.2" fill="#1e293b"/>
+          <circle cx="49" cy="38" r="3" fill="#fda4af"/><circle cx="71" cy="38" r="3" fill="#fda4af"/>
+          <path d="M52 41 Q60 49 68 41" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M34 82 C34 58 86 58 86 82" fill="#f97316"/>
+          <path d="M94 24 C94 18 102 18 102 24 C102 29 94 34 94 34 C94 34 86 29 86 24 C86 18 94 18 94 24 Z" fill="#ef4444"/>
+        `)
+      },
+      {
+        id: "value-for-money",
+        num: 9,
+        picNum: 9,
+        word: "value for money",
+        syllables: ["val", "ue", " ", "for", " ", "mon", "ey"],
+        meaning: "good quality for the price",
+        meaningZh: "物有所值的；性價比高的",
+        template: "You get {clue}a huge plate of delicious food for only $10{/clue}, so this café is great {target}.",
+        exampleZh: "只需十元就能吃到一大碟美食，所以這間咖啡店非常物有所值。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#f0fdf4"/>
+          <rect x="14" y="42" width="46" height="10" rx="5" fill="#f59e0b"/>
+          <rect x="16" y="34" width="42" height="8" rx="3" fill="#ef4444"/>
+          <rect x="16" y="26" width="42" height="8" rx="3" fill="#22c55e"/>
+          <path d="M14 26 Q37 10 60 26 Z" fill="#fbbf24"/>
+          <rect x="12" y="54" width="50" height="8" rx="3" fill="#94a3b8"/>
+          <line x1="72" y1="68" x2="108" y2="68" stroke="#64748b" stroke-width="3"/>
+          <circle cx="88" cy="52" r="11" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <text x="88" y="56" font-size="12" font-weight="bold" text-anchor="middle" fill="#854d0e">$</text>
+          <path d="M84 22 L88 26 L98 16" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+        `)
+      },
+      {
+        id: "reasonably-priced",
+        num: 10,
+        picNum: 10,
+        word: "reasonably-priced",
+        accept: ["reasonably-priced", "reasonably priced"],
+        syllables: ["rea", "son", "a", "bly", "-", "priced"],
+        meaning: "fair price, not too expensive",
+        meaningZh: "價錢合理的",
+        template: "Students love eating here because the meals are {target} and {clue}don't cost too much{/clue}.",
+        exampleZh: "學生很喜歡在這裡用餐，因為餐點價錢合理，不會太貴。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#eff6ff"/>
+          <rect x="20" y="14" width="54" height="62" rx="6" fill="#fff" stroke="#3b82f6" stroke-width="2.5"/>
+          <line x1="30" y1="28" x2="64" y2="28" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <line x1="30" y1="40" x2="58" y2="40" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <rect x="30" y="50" width="34" height="16" rx="4" fill="#dcfce7"/>
+          <text x="47" y="62" font-size="11" font-weight="bold" text-anchor="middle" fill="#15803d">$45</text>
+          <circle cx="90" cy="48" r="16" fill="#22c55e"/>
+          <path d="M83 48 L88 53 L98 42" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        `)
+      },
+      {
+        id: "crowded",
+        num: 11,
+        picNum: 11,
+        word: "crowded",
+        syllables: ["crowd", "ed"],
+        meaning: "too many people inside",
+        meaningZh: "擠迫的；人多的",
+        template: "On Friday nights there are {clue}too many people waiting for a table{/clue}, so the dining room is very {target}.",
+        exampleZh: "星期五晚上有太多人等位，所以餐廳裡非常擠迫。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fef2f2"/>
+          <circle cx="20" cy="30" r="8" fill="#ef4444"/><path d="M10 60 C10 44 30 44 30 60" fill="#dc2626"/>
+          <circle cx="38" cy="26" r="8" fill="#f97316"/><path d="M28 58 C28 42 48 42 48 58" fill="#ea580c"/>
+          <circle cx="58" cy="30" r="8" fill="#eab308"/><path d="M48 60 C48 44 68 44 68 60" fill="#ca8a04"/>
+          <circle cx="78" cy="26" r="8" fill="#3b82f6"/><path d="M68 58 C68 42 88 42 88 58" fill="#2563eb"/>
+          <circle cx="98" cy="30" r="8" fill="#8b5cf6"/><path d="M88 60 C88 44 108 44 108 60" fill="#7c3aed"/>
+          <circle cx="28" cy="52" r="8" fill="#10b981"/><path d="M18 84 C18 68 38 68 38 84" fill="#059669"/>
+          <circle cx="54" cy="52" r="8" fill="#ec4899"/><path d="M44 84 C44 68 64 68 64 84" fill="#db2777"/>
+          <circle cx="82" cy="52" r="8" fill="#6366f1"/><path d="M72 84 C72 68 92 68 92 84" fill="#4f46e5"/>
+        `)
+      },
+      {
+        id: "spacious",
+        num: 12,
+        picNum: 11,
+        word: "spacious",
+        syllables: ["spa", "cious"],
+        meaning: "large with lots of room",
+        meaningZh: "寬敞的",
+        template: "You can {clue}easily fit ten large tables in this wide, open hall{/clue} because it is so {target}.",
+        exampleZh: "這個寬闊開揚的大廳可以輕鬆擺放十張大餐桌，因為這裡非常寬敞。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#f0f9ff"/>
+          <rect x="8" y="66" width="104" height="16" fill="#bae6fd"/>
+          <rect x="12" y="42" width="24" height="24" rx="3" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <rect x="84" y="42" width="24" height="24" rx="3" fill="#fff" stroke="#0284c7" stroke-width="2"/>
+          <line x1="42" y1="30" x2="78" y2="30" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <polygon points="42,30 48,26 48,34" fill="#0284c7"/>
+          <polygon points="78,30 72,26 72,34" fill="#0284c7"/>
+          <text x="60" y="22" font-size="9" font-weight="bold" text-anchor="middle" fill="#0369a1">WIDE SPACE</text>
+        `)
+      },
+      {
+        id: "bright",
+        num: 13,
+        picNum: 12,
+        word: "bright",
+        syllables: ["bright"],
+        meaning: "filled with lots of light",
+        meaningZh: "明亮的",
+        template: "During the day, {clue}big windows let the sunshine in{/clue} and make the dining room very {target}.",
+        exampleZh: "白天時，大玻璃窗讓陽光透進來，令餐廳顯得非常明亮。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fefce8"/>
+          <rect x="18" y="10" width="84" height="44" rx="4" fill="#bae6fd" stroke="#f59e0b" stroke-width="3"/>
+          <line x1="60" y1="10" x2="60" y2="54" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="84" cy="24" r="10" fill="#fde047"/>
+          <polygon points="24,54 48,54 34,84 10,84" fill="#fef08a" opacity="0.7"/>
+          <polygon points="62,54 94,54 110,84 74,84" fill="#fef08a" opacity="0.7"/>
+          <rect x="42" y="64" width="36" height="16" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+        `)
+      },
+      {
+        id: "dark",
+        num: 14,
+        picNum: 12,
+        word: "dark",
+        syllables: ["dark"],
+        meaning: "having very little light inside",
+        meaningZh: "昏暗的",
+        template: "At night, they {clue}turn off the main ceiling lights and only use small candles{/clue}, so the room is quite {target}.",
+        exampleZh: "到了晚上，他們會關掉主天花燈，只點小蠟燭，所以房間相當昏暗。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#090d16"/>
+          <rect x="24" y="58" width="72" height="22" rx="4" fill="#1e293b"/>
+          <rect x="48" y="34" width="24" height="24" rx="2" fill="#334155"/>
+          <line x1="53" y1="42" x2="67" y2="42" stroke="#475569" stroke-width="2"/>
+          <line x1="53" y1="48" x2="65" y2="48" stroke="#475569" stroke-width="2"/>
+          <circle cx="96" cy="22" r="5" fill="#fde047" opacity="0.6"/>
+          <polygon points="92,26 100,26 70,56 54,56" fill="#fde047" opacity="0.22"/>
+        `)
+      },
+      {
+        id: "colourful",
+        num: 15,
+        picNum: 13,
+        word: "colourful",
+        accept: ["colourful", "colorful"],
+        syllables: ["col", "our", "ful"],
+        meaning: "having many bright colours",
+        meaningZh: "色彩繽紛的",
+        template: "With {clue}yellow chairs, red walls, and green flowers everywhere{/clue}, the café looks very {target}.",
+        exampleZh: "到處都是黃色椅子、紅色牆壁和綠色花朵，這間咖啡店看起來色彩繽紛。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fff"/>
+          <rect x="8" y="8" width="26" height="36" rx="4" fill="#ef4444"/>
+          <rect x="36" y="8" width="26" height="36" rx="4" fill="#facc15"/>
+          <rect x="64" y="8" width="24" height="36" rx="4" fill="#22c55e"/>
+          <rect x="90" y="8" width="22" height="36" rx="4" fill="#3b82f6"/>
+          <circle cx="24" cy="60" r="10" fill="#ec4899"/>
+          <circle cx="48" cy="60" r="10" fill="#f97316"/>
+          <circle cx="72" cy="60" r="10" fill="#8b5cf6"/>
+          <circle cx="96" cy="60" r="10" fill="#14b8a6"/>
+          <rect x="12" y="74" width="96" height="8" rx="4" fill="#cbd5e1"/>
+        `)
+      },
+      {
+        id: "exquisite",
+        num: 16,
+        picNum: 14,
+        word: "exquisite",
+        syllables: ["ex", "qui", "site"],
+        meaning: "made with great skill, very fine",
+        meaningZh: "精緻的；高雅的",
+        template: "Every detail of this famous Paris restaurant, from the {clue}silver spoons to the hand-painted plates{/clue}, is {target}.",
+        exampleZh: "這間著名巴黎餐廳的每一個細節，從銀匙羹到手繪瓷碟，都極為精緻。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#faf5ff"/>
+          <ellipse cx="60" cy="66" rx="42" ry="12" fill="#fff" stroke="#c084fc" stroke-width="2.5"/>
+          <ellipse cx="60" cy="64" rx="28" ry="7" fill="#f3e8ff"/>
+          <path d="M46 62 Q60 34 74 62 Z" fill="#f472b6"/>
+          <circle cx="60" cy="40" r="5" fill="#fbbf24"/>
+          <path d="M60 30 Q66 24 70 30 Q64 34 60 30 Z" fill="#22c55e"/>
+          <path d="M26 26 L28 31 L33 33 L28 35 L26 40 L24 35 L19 33 L24 31 Z" fill="#a855f7"/>
+          <path d="M94 22 L96 27 L101 29 L96 31 L94 36 L92 31 L87 29 L92 27 Z" fill="#a855f7"/>
+        `)
+      },
+      {
+        id: "authentic",
+        num: 17,
+        picNum: 15,
+        word: "authentic",
+        syllables: ["au", "then", "tic"],
+        meaning: "real and traditional, not copied",
+        meaningZh: "正宗的；地道的",
+        template: "An {clue}Italian chef cooks traditional recipes from Rome{/clue} here, so the pasta is 100% {target}.",
+        exampleZh: "一位來自羅馬的意大利廚師在這裡按傳統食譜烹調，所以這道意粉百分之百正宗。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#fffbeb"/>
+          <rect x="26" y="44" width="68" height="28" rx="4" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+          <rect x="24" y="36" width="72" height="10" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+          <circle cx="44" cy="30" r="6" fill="#fff" stroke="#e2e8f0"/><circle cx="60" cy="29" r="6" fill="#fff" stroke="#e2e8f0"/><circle cx="76" cy="30" r="6" fill="#fff" stroke="#e2e8f0"/>
+          <circle cx="94" cy="20" r="11" fill="#dc2626"/>
+          <text x="94" y="23" font-size="7" font-weight="bold" text-anchor="middle" fill="#fff">100%</text>
+        `)
+      },
+      {
+        id: "discreet-and-polite",
+        num: 18,
+        picNum: 16,
+        word: "discreet and polite",
+        syllables: ["dis", "creet", " ", "and", " ", "po", "lite"],
+        meaning: "quiet, respectful, and well-mannered",
+        meaningZh: "低調謹慎且有禮的",
+        template: "Famous movie stars eat here because the waiters are {target}—they {clue}never bother guests and always say \"please\" and \"thank you.\"{/clue}",
+        exampleZh: "著名影星都喜歡來這裡用餐，因為侍應低調謹慎又有禮貌——他們從不打擾客人，而且總是說「請」和「謝謝」。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#f1f5f9"/>
+          <circle cx="60" cy="28" r="14" fill="#fed7aa"/>
+          <path d="M36 78 C36 52 84 52 84 78" fill="#1e293b"/>
+          <polygon points="54,54 66,54 60,64" fill="#fff"/>
+          <polygon points="55,55 65,55 60,59" fill="#dc2626"/>
+          <rect x="58" y="34" width="4" height="14" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1"/>
+          <text x="92" y="28" font-size="11" font-weight="bold" fill="#475569">Shh..</text>
+        `)
+      },
+      {
+        id: "efficient-and-speedy",
+        num: 19,
+        picNum: 17,
+        word: "efficient and speedy",
+        syllables: ["ef", "fi", "cient", " ", "and", " ", "speed", "y"],
+        meaning: "fast and organised without mistakes",
+        meaningZh: "高效率又迅速的",
+        template: "{clue}If you only have thirty minutes for lunch{/clue}, come here because the service is very {target}.",
+        exampleZh: "如果你只有三十分鐘吃午飯，就來這裡吧，因為這裡的服務既高效率又迅速。",
+        svg: svgWrap(`
+          <rect width="120" height="90" rx="10" fill="#ecfeff"/>
+          <line x1="10" y1="34" x2="36" y2="34" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+          <line x1="14" y1="46" x2="32" y2="46" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+          <line x1="8" y1="58" x2="38" y2="58" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="72" cy="58" rx="30" ry="8" fill="#94a3b8"/>
+          <path d="M46 54 Q72 24 98 54 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <circle cx="72" cy="34" r="4" fill="#64748b"/>
+          <circle cx="96" cy="22" r="12" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>
+          <line x1="96" y1="22" x2="96" y2="15" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+          <line x1="96" y1="22" x2="101" y2="24" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+        `)
+      }
+    ];
+
+    const MATCH_SETS = [
+      { label: "Set 1 (1–6)", start: 0, end: 6 },
+      { label: "Set 2 (7–12)", start: 6, end: 12 },
+      { label: "Set 3 (13–19)", start: 12, end: 19 }
+    ];
+
+    const SPEED_OPTIONS = [0.5, 0.75, 1.0, 1.25];
+    const RECORDS_STORAGE_KEY = "f4_rest_adj_records_v1";
+    const SESSION_STORAGE_KEY = "f4_rest_adj_session_v1";
+
+    // =========================================================
+    // 4. Student Records & Google Sheets Auto-Sync
+    // =========================================================
+    function makeStudentKey(studentId, name) {
+      return `${studentId.trim().toUpperCase()}__${name.trim().toLowerCase().replace(/\s+/g, " ")}`;
+    }
+
+    function loadAllLocalRecords() {
+      try { return JSON.parse(localStorage.getItem(RECORDS_STORAGE_KEY) || "{}"); }
+      catch (e) { return {}; }
+    }
+
+    function saveAllLocalRecords(db) {
+      try { localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    function createEmptyRecord(studentKey, studentId, name) {
+      return {
+        studentKey, studentId, name,
+        updatedAt: new Date().toISOString(),
+        studiedIds: [],
+        matchedIds: [],
+        dictationCorrectIds: [],
+        blankCorrectIds: [],
+        mistakeIds: [],
+        l1CompletedSets: [],
+        l2BestPct: null,
+        l3BestPct: null
+      };
+    }
+
+    function mergeRecords(localRec, cloudRec) {
+      if (!cloudRec) return localRec;
+      if (!localRec) return cloudRec;
+      const union = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+      const cloudNewer = new Date(cloudRec.updatedAt || 0) >= new Date(localRec.updatedAt || 0);
+      const l2Best = Math.max(localRec.l2BestPct ?? -1, cloudRec.l2BestPct ?? -1);
+      const l3Best = Math.max(localRec.l3BestPct ?? -1, cloudRec.l3BestPct ?? -1);
+      return {
+        studentKey: localRec.studentKey,
+        studentId: localRec.studentId || cloudRec.studentId,
+        name: localRec.name || cloudRec.name,
+        updatedAt: cloudNewer ? cloudRec.updatedAt : localRec.updatedAt,
+        studiedIds: union(localRec.studiedIds, cloudRec.studiedIds),
+        matchedIds: union(localRec.matchedIds, cloudRec.matchedIds),
+        dictationCorrectIds: union(localRec.dictationCorrectIds, cloudRec.dictationCorrectIds),
+        blankCorrectIds: union(localRec.blankCorrectIds, cloudRec.blankCorrectIds),
+        mistakeIds: cloudNewer ? (cloudRec.mistakeIds || []) : (localRec.mistakeIds || []),
+        l1CompletedSets: union(localRec.l1CompletedSets, cloudRec.l1CompletedSets),
+        l2BestPct: l2Best >= 0 ? l2Best : null,
+        l3BestPct: l3Best >= 0 ? l3Best : null
+      };
+    }
+
+    function getCurrentStudentRecord() {
+      if (!state.user) return null;
+      const db = loadAllLocalRecords();
+      if (!db[state.user.studentKey]) {
+        db[state.user.studentKey] = createEmptyRecord(state.user.studentKey, state.user.studentId, state.user.name);
+        saveAllLocalRecords(db);
+      }
+      return db[state.user.studentKey];
+    }
+
+    function addUnique(arr, id) { if (!arr.includes(id)) arr.push(id); }
+    function removeItem(arr, id) { const i = arr.indexOf(id); if (i >= 0) arr.splice(i, 1); }
+
+    function computeWordStatus(rec, wordId) {
+      if (rec.mistakeIds && rec.mistakeIds.includes(wordId)) return "mistake";
+      const studied = rec.studiedIds.includes(wordId);
+      const matched = rec.matchedIds.includes(wordId);
+      const dictOk = rec.dictationCorrectIds.includes(wordId);
+      const blankOk = rec.blankCorrectIds.includes(wordId);
+      const score = (matched ? 1 : 0) + (dictOk ? 1 : 0) + (blankOk ? 1 : 0);
+      if (score >= 2 || (studied && (dictOk || blankOk))) return "mastered";
+      if (studied || score >= 1) return "learning";
+      return "unstarted";
+    }
+
+    function computeStudentSummary(rec) {
+      let mastered = 0, learning = 0, mistake = 0;
+      VOCAB.forEach(v => {
+        const st = computeWordStatus(rec, v.id);
+        if (st === "mastered") mastered++;
+        else if (st === "learning") learning++;
+        else if (st === "mistake") mistake++;
+      });
+      const masteryPct = Math.min(100, Math.round(((mastered + learning * 0.4) / VOCAB.length) * 100));
+      return {
+        mastered, learning, mistake,
+        unstarted: VOCAB.length - mastered - learning - mistake,
+        masteryPct,
+        studiedCount: rec.studiedIds.length,
+        matchedCount: rec.matchedIds.length,
+        dictOkCount: rec.dictationCorrectIds.length,
+        blankOkCount: rec.blankCorrectIds.length
+      };
+    }
+
+    let syncTimer = null;
+    function setSyncBadge(text) {
+      const el = document.getElementById("cloudSyncPill");
+      if (el) el.textContent = text;
+    }
+
+    function updateStudentProgress(mutatorFn) {
+      if (!state.user) return;
+      const db = loadAllLocalRecords();
+      const rec = db[state.user.studentKey] || createEmptyRecord(state.user.studentKey, state.user.studentId, state.user.name);
+      rec.updatedAt = new Date().toISOString();
+      mutatorFn(rec);
+      db[state.user.studentKey] = rec;
+      saveAllLocalRecords(db);
+
+      if (GOOGLE_SCRIPT_URL) {
+        setSyncBadge("⏳ Saving...");
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => pushRecordToCloud(rec), 450);
+      }
+    }
+
+    async function pushRecordToCloud(rec) {
+      if (!GOOGLE_SCRIPT_URL) return;
+      try {
+        const sum = computeStudentSummary(rec);
+        const wordsToPractice = (rec.mistakeIds || [])
+          .map(id => (VOCAB.find(v => v.id === id) || {}).word)
+          .filter(Boolean).join(", ");
+        const l1Pct = Math.round((sum.matchedCount / VOCAB.length) * 100);
+
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "save",
+            studentKey: rec.studentKey,
+            studentId: rec.studentId,
+            studentName: rec.name,
+            name: rec.name,
+            masteryPct: sum.masteryPct,
+            masteredCount: sum.mastered,
+            wordsMastered: sum.mastered,
+            totalWords: VOCAB.length,
+            studiedCount: sum.studiedCount,
+            matchedCount: sum.matchedCount,
+            level1Best: l1Pct,
+            level2Best: rec.l2BestPct ?? 0,
+            level3Best: rec.l3BestPct ?? 0,
+            l2BestPct: rec.l2BestPct,
+            l3BestPct: rec.l3BestPct,
+            mistakeCount: (rec.mistakeIds || []).length,
+            mistakesList: wordsToPractice,
+            wordsToPractice,
+            updatedAt: rec.updatedAt,
+            rawJson: JSON.stringify(rec),
+            record: rec
+          })
+        });
+        const json = await res.json();
+        if (json && (json.ok || json.status === "ok")) setSyncBadge("☁️ Synced");
+        else setSyncBadge("⚠️ Offline Save");
+      } catch (err) {
+        setSyncBadge("⚠️ Offline Save");
+      }
+    }
+
+    async function fetchRecordFromCloud(studentKey) {
+      if (!GOOGLE_SCRIPT_URL) return null;
+      try {
+        setSyncBadge("⏳ Loading...");
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=get&studentKey=${encodeURIComponent(studentKey)}&t=${Date.now()}`);
+        const data = await res.json();
+        setSyncBadge("☁️ Synced");
+        if (data && data.ok && data.found && data.record) return data.record;
+        if (data && data.status === "ok" && data.found && data.data && data.data.rawJson) {
+          return JSON.parse(data.data.rawJson);
+        }
+        return null;
+      } catch (err) {
+        setSyncBadge("⚠️ Offline Save");
+        return null;
+      }
+    }
+
+    // =========================================================
+    // 5. Application State
+    // =========================================================
+    let savedSession = null;
+    try { savedSession = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null"); } catch (e) {}
+
+    const state = {
+      user: savedSession,
+      loginLoading: false,
+      loginError: "",
+      screen: savedSession ? "home" : "login",
+      sfxEnabled: true,
+      selectedVoiceURI: "auto",
+      speechRate: 0.75,
+      study: {
+        cardIndex: 0,
+        showZh: false
+      },
+      l1: {
+        setIdx: 0, showMeaning: true, leftOrder: [], rightOrder: [],
+        selectedLeft: null, selectedRight: null, matchedIds: new Set(),
+        wrongPair: null, attempts: 0, mistakes: 0, completedSets: new Set()
+      },
+      l2: {
+        queueSize: "all", queue: [], index: 0, inputVal: "",
+        showMeaningHint: false, showLetterHint: false, showZh: false,
+        feedback: null, results: [], finished: false
+      },
+      l3: {
+        queueSize: "all", queue: [], index: 0, inputVal: "",
+        showMeaningHint: false, showZh: false,
+        feedback: null, results: [], finished: false
+      },
+      mistake: {
+        queue: [], index: 0,
+        inputVal: "", showHint: false, showZh: false,
+        feedback: null, results: [], finished: false
+      }
+    };
+
+    if (state.user) {
+      const rec = getCurrentStudentRecord();
+      if (rec) state.l1.completedSets = new Set(rec.l1CompletedSets || []);
+    }
+
+    // =========================================================
+    // 6. Natural Speech Engine + Speed Controls (iOS Safari Safe)
+    // =========================================================
+    let englishVoices = [];
+    let activeUtterance = null;
+
+    function scoreVoice(v) {
+      const name = (v.name || "").toLowerCase();
+      const lang = (v.lang || "").toLowerCase();
+      let score = 0;
+      if (lang === "en-gb" || lang === "en-us") score += 25;
+      else if (lang.startsWith("en-")) score += 10;
+      if (name.includes("natural") || name.includes("neural") || name.includes("online")) score += 120;
+      if (name.includes("enhanced") || name.includes("premium") || name.includes("siri")) score += 95;
+      if (name.includes("google")) score += 75;
+      const goodNames = ["daniel", "samantha", "karen", "serena", "martha", "arthur", "jenny", "aria", "guy", "libby", "ryan", "sonia", "ava", "allison", "nicky", "aaron"];
+      if (goodNames.some(g => name.includes(g))) score += 55;
+      const badNames = ["compact", "espeak", "festival", "mbrola", "albert", "bad news", "bahh", "bells", "boing", "bubbles", "cellos", "deranged", "fred", "good news", "hysterical", "jester", "junior", "organ", "ralph", "superstar", "trinoids", "whisper", "wobble", "zarvox"];
+      if (badNames.some(b => name.includes(b))) score -= 120;
+      if (v.localService === false) score += 20;
+      return score;
+    }
+
+    function refreshVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      englishVoices = all.filter(v => (v.lang || "").toLowerCase().startsWith("en")).sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      const sel = document.getElementById("voiceSelect");
+      if (!sel) return;
+      const prev = state.selectedVoiceURI;
+      sel.innerHTML = `<option value="auto">🗣️ Voice: Natural Auto</option>` +
+        englishVoices.slice(0, 12).map(v => `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join("");
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+      else state.selectedVoiceURI = "auto";
+    }
+
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function speakText(text, rate = state.speechRate) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.");
+        return;
+      }
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        if (!englishVoices.length) refreshVoices();
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+        const utter = new SpeechSynthesisUtterance(text);
+        activeUtterance = utter;
+        let chosen = state.selectedVoiceURI !== "auto"
+          ? englishVoices.find(v => v.voiceURI === state.selectedVoiceURI)
+          : englishVoices[0];
+        if (chosen) { utter.voice = chosen; utter.lang = chosen.lang; }
+        else { utter.lang = "en-GB"; }
+        utter.rate = rate;
+        utter.pitch = 1.0;
+        utter.onend = () => { activeUtterance = null; };
+        utter.onerror = () => { activeUtterance = null; };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function renderSpeedControlsHtml() {
+      return `
+        <div class="speed-pills" role="group" aria-label="Speech Speed">
+          <span class="speed-label">Speed:</span>
+          ${SPEED_OPTIONS.map(r => `
+            <button class="speed-btn ${state.speechRate === r ? "active" : ""}" data-speed-rate="${r}" type="button">${r}x</button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function bindSpeedControls(container) {
+      container.querySelectorAll("[data-speed-rate]").forEach(btn => {
+        btn.onclick = () => {
+          state.speechRate = Number(btn.dataset.speedRate);
+          container.querySelectorAll("[data-speed-rate]").forEach(b => {
+            b.classList.toggle("active", Number(b.dataset.speedRate) === state.speechRate);
+          });
+          showToast(`Audio speed: ${state.speechRate}x`);
+        };
+      });
+    }
+
+    // =========================================================
+    // 7. SFX & Formatting Helpers
+    // =========================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playSFX(type) {
+      if (!state.sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (type === "correct") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.35);
+        } else if (type === "wrong") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.26);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now); osc.stop(now + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getPlainSentence(item) {
+      return item.template.replace(/\{target\}/g, item.word).replace(/\{clue\}/g, "").replace(/\{\/clue\}/g, "");
+    }
+
+    function renderStudySentenceHtml(item) {
+      let safe = escapeHtml(item.template);
+      safe = safe.replace(/\{clue\}(.*?)\{\/clue\}/g, `<mark class="clue-highlight">$1</mark>`);
+      safe = safe.replace(/\{target\}/g, `<span class="highlight-word">${escapeHtml(item.word)}</span>`);
+      return safe;
+    }
+
+    function makeBlankClue(word) {
+      return word.split(" ").map(part => {
+        if (part === "and" || part === "for") return part;
+        return part.split("-").map(seg => seg.length <= 1 ? seg : seg[0] + "_".repeat(Math.max(2, seg.length - 1))).join("-");
+      }).join(" ");
+    }
+
+    function renderBlankSentenceHtml(item) {
+      let safe = escapeHtml(item.template);
+      safe = safe.replace(/\{clue\}(.*?)\{\/clue\}/g, `<mark class="clue-highlight">$1</mark>`);
+      return safe.replace(/\{target\}/g, `<span class="blank-clue-token">${escapeHtml(makeBlankClue(item.word))}</span>`);
+    }
+
+    function renderSyllablesHtml(item) {
+      const parts = item.syllables;
+      if (parts.length === 1) return `<span class="syllable-wrap"><span class="syl-pill syl-c0">${escapeHtml(parts[0])}</span></span>`;
+      let colorIdx = 0;
+      let html = `<span class="syllable-wrap">`;
+      for (let i = 0; i < parts.length; i++) {
+        const token = parts[i];
+        if (token === " ") { html += `<span class="syl-space"></span>`; continue; }
+        if (token === "-") { html += `<span class="syl-dot">-</span>`; continue; }
+        if (token === "and" || token === "for") {
+          html += `<span class="syl-dot" style="padding:0 3px;color:var(--muted);">${escapeHtml(token)}</span>`;
+          continue;
+        }
+        html += `<span class="syl-pill syl-c${colorIdx % 6}">${escapeHtml(token)}</span>`;
+        colorIdx++;
+        if (parts[i + 1] && parts[i + 1] !== " " && parts[i + 1] !== "-" && parts[i + 1] !== "and" && parts[i + 1] !== "for") {
+          html += `<span class="syl-dot">·</span>`;
+        }
+      }
+      return html + `</span>`;
+    }
+
+    function isAnswerMatch(userInput, item) {
+      const norm = s => s.trim().toLowerCase().replace(/[-–—]/g, " ").replace(/\s+/g, " ");
+      const cleaned = norm(userInput);
+      if (item.accept && item.accept.some(a => norm(a) === cleaned)) return true;
+      return cleaned === norm(item.word);
+    }
+
+    // =========================================================
+    // 8. Initializers
+    // =========================================================
+    function initLevel1Set(setIdx) {
+      state.l1.setIdx = setIdx;
+      const cfg = MATCH_SETS[setIdx];
+      const subset = VOCAB.slice(cfg.start, cfg.end);
+      state.l1.leftOrder = shuffle(subset);
+      state.l1.rightOrder = shuffle(subset);
+      state.l1.selectedLeft = null; state.l1.selectedRight = null;
+      state.l1.matchedIds = new Set(); state.l1.wrongPair = null;
+      state.l1.attempts = 0; state.l1.mistakes = 0;
+    }
+
+    function buildQueue(items, sizeMode) {
+      const shuffled = shuffle(items);
+      return (sizeMode === "10" && shuffled.length > 10) ? shuffled.slice(0, 10) : shuffled;
+    }
+
+    function initLevel2(items = VOCAB) {
+      state.l2.queue = (items === VOCAB) ? buildQueue(VOCAB, state.l2.queueSize) : shuffle(items);
+      state.l2.index = 0; state.l2.inputVal = ""; state.l2.showMeaningHint = false;
+      state.l2.showLetterHint = false; state.l2.showZh = false;
+      state.l2.feedback = null; state.l2.results = []; state.l2.finished = false;
+    }
+
+    function initLevel3(items = VOCAB) {
+      state.l3.queue = (items === VOCAB) ? buildQueue(VOCAB, state.l3.queueSize) : shuffle(items);
+      state.l3.index = 0; state.l3.inputVal = ""; state.l3.showMeaningHint = false;
+      state.l3.showZh = false; state.l3.feedback = null; state.l3.results = []; state.l3.finished = false;
+    }
+
+    function initMistakeBooster() {
+      const rec = getCurrentStudentRecord();
+      const mistakeIds = rec ? (rec.mistakeIds || []) : [];
+      const items = VOCAB.filter(v => mistakeIds.includes(v.id));
+      state.mistake.queue = shuffle(items);
+      state.mistake.index = 0;
+      state.mistake.inputVal = "";
+      state.mistake.showHint = false;
+      state.mistake.showZh = false;
+      state.mistake.feedback = null;
+      state.mistake.results = [];
+      state.mistake.finished = false;
+    }
+
+    // =========================================================
+    // 9. Quick Navigation Bar & Render Dispatcher
+    // =========================================================
+    function renderQuickNav() {
+      const mount = document.getElementById("quickNavMount");
+      if (!state.user || state.screen === "login") {
+        mount.innerHTML = "";
+        return;
+      }
+      const rec = getCurrentStudentRecord();
+      const mCount = rec ? (rec.mistakeIds || []).length : 0;
+      const isPractice = state.screen === "practice-menu" || state.screen.startsWith("level-") || state.screen === "mistakes";
+
+      mount.innerHTML = `
+        <nav class="quick-nav" aria-label="Main navigation">
+          <div class="quick-nav-links">
+            <button class="nav-pill ${state.screen === "home" ? "active" : ""}" data-nav="home" type="button">🏠 Home</button>
+            <button class="nav-pill ${state.screen === "study" ? "active" : ""}" data-nav="study" type="button">📖 Study</button>
+            <button class="nav-pill ${isPractice ? "active" : ""}" data-nav="practice-menu" type="button">🎮 Practice</button>
+            <button class="nav-pill ${state.screen === "progress" ? "active" : ""}" data-nav="progress" type="button">
+              📊 My Progress ${mCount > 0 ? `<span style="background:#dc2626;color:#fff;padding:1px 6px;border-radius:999px;font-size:0.72rem;">${mCount}</span>` : ""}
+            </button>
+          </div>
+          <div class="user-chip">
+            <span>🎓 ${escapeHtml(state.user.studentId)} · ${escapeHtml(state.user.name)}</span>
+            <button class="btn btn-soft btn-sm" id="logoutBtn" type="button">Switch Student</button>
+          </div>
+        </nav>
+      `;
+
+      mount.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.onclick = () => { state.screen = btn.dataset.nav; render(); };
+      });
+      document.getElementById("logoutBtn").onclick = () => {
+        state.user = null;
+        state.screen = "login";
+        try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+        render();
+      };
+    }
+
+    function render() {
+      renderQuickNav();
+      const main = document.getElementById("appMain");
+      if (!state.user || state.screen === "login") renderLogin(main);
+      else if (state.screen === "home") renderHome(main);
+      else if (state.screen === "study") renderStudyMode(main);
+      else if (state.screen === "practice-menu") renderPracticeMenu(main);
+      else if (state.screen === "level-1") renderLevel1(main);
+      else if (state.screen === "level-2") renderLevel2(main);
+      else if (state.screen === "level-3") renderLevel3(main);
+      else if (state.screen === "mistakes") renderMistakeBooster(main);
+      else if (state.screen === "progress") renderStudentProgress(main);
+    }
+
+    // =========================================================
+    // SCREEN 1: Student Login (Student ID + Name ONLY!)
+    // =========================================================
+    function renderLogin(container) {
+      container.innerHTML = `
+        <div class="login-wrap">
+          <div style="text-align:center; margin-bottom:18px;">
+            <div style="font-size:2.2rem; margin-bottom:6px;">🎓</div>
+            <h2 style="color:var(--primary-dark); font-size:1.3rem;">Describing a restaurant: food, service and environment</h2>
+            <p style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Enter your Student ID &amp; Name. Your progress stays saved on any device!</p>
+          </div>
+
+          ${state.loginError ? `<div class="feedback-box err" style="margin:0 0 14px; padding:10px 12px;"><strong>${escapeHtml(state.loginError)}</strong></div>` : ""}
+
+          <form id="studentLoginForm">
+            <div class="form-group">
+              <label for="stuId">Student ID 學號</label>
+              <input class="form-control" id="stuId" type="text" placeholder="e.g. 4A05" required
+                     autocorrect="off" autocapitalize="none" spellcheck="false" autocomplete="off"
+                     ${state.loginLoading ? "disabled" : ""} />
+            </div>
+            <div class="form-group">
+              <label for="stuName">Name 姓名</label>
+              <input class="form-control" id="stuName" type="text" placeholder="e.g. Chan Tai Man" required
+                     autocorrect="off" autocapitalize="none" spellcheck="false" autocomplete="off"
+                     ${state.loginLoading ? "disabled" : ""} />
+            </div>
+            <button class="btn btn-accent" style="width:100%;" type="submit" ${state.loginLoading ? "disabled" : ""}>
+              ${state.loginLoading ? "⏳ Loading your progress..." : "Start Learning →"}
+            </button>
+          </form>
+
+          <p style="font-size:0.78rem; color:var(--muted); text-align:center; margin-top:14px;">
+            ☁️ Connected to Google Sheets auto-sync
+          </p>
+        </div>
+      `;
+
+      document.getElementById("studentLoginForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const studentId = document.getElementById("stuId").value.trim();
+        const name = document.getElementById("stuName").value.trim();
+        if (!studentId || !name) {
+          state.loginError = "Please enter both your Student ID and Name.";
+          render();
+          return;
+        }
+        const studentKey = makeStudentKey(studentId, name);
+        state.loginLoading = true;
+        state.loginError = "";
+        render();
+
+        const db = loadAllLocalRecords();
+        let localRec = db[studentKey] || null;
+        const cloudRec = await fetchRecordFromCloud(studentKey);
+        const merged = mergeRecords(localRec, cloudRec) || createEmptyRecord(studentKey, studentId, name);
+        merged.studentId = studentId;
+        merged.name = name;
+        db[studentKey] = merged;
+        saveAllLocalRecords(db);
+
+        state.user = { studentKey, studentId, name };
+        try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state.user)); } catch (err) {}
+        state.l1.completedSets = new Set(merged.l1CompletedSets || []);
+        state.loginLoading = false;
+        state.screen = "home";
+        render();
+      };
+    }
+
+    // =========================================================
+    // SCREEN 2: Home Hub (3 Clear Cards)
+    // =========================================================
+    function renderHome(container) {
+      const rec = getCurrentStudentRecord();
+      const sum = computeStudentSummary(rec);
+
+      container.innerHTML = `
+        <div class="home-hero">
+          <h2>Hi ${escapeHtml(state.user.name)}! Choose 1 step to start today</h2>
+          <p>1. Read &amp; listen in <strong>Study</strong> · 2. Play games in <strong>Practice</strong> · 3. Check <strong>My Progress</strong>.</p>
+        </div>
+
+        <div class="home-grid">
+          <button class="home-card study" id="goStudyBtn" type="button">
+            <div>
+              <div class="home-card-icon">📖</div>
+              <h3>1. Study 溫習</h3>
+              <p>Read all ${VOCAB.length} word cards, hear the sounds, and check yellow clues.</p>
+            </div>
+            <div class="btn btn-accent" style="width:100%;">Open Word Cards →</div>
+          </button>
+
+          <button class="home-card practice" id="goPracticeBtn" type="button">
+            <div>
+              <div class="home-card-icon">🎮</div>
+              <h3>2. Practice 練習</h3>
+              <p>Match words, spell by sound, fill sentences, or fix your mistakes.</p>
+            </div>
+            <div class="btn btn-primary" style="width:100%;">Choose Level →</div>
+          </button>
+
+          <button class="home-card progress" id="goProgressBtn" type="button">
+            <div>
+              <div class="home-card-icon">📊</div>
+              <h3>3. My Progress 成果</h3>
+              <p>You know <strong>${sum.mastered} / ${VOCAB.length}</strong> words. ${sum.mistake > 0 ? `<strong style="color:var(--danger);">${sum.mistake} need practice!</strong>` : "Keep going!"}</p>
+            </div>
+            <div class="btn btn-success" style="width:100%;">See My Progress →</div>
+          </button>
+        </div>
+      `;
+      document.getElementById("goStudyBtn").onclick = () => { state.screen = "study"; render(); };
+      document.getElementById("goPracticeBtn").onclick = () => { state.screen = "practice-menu"; render(); };
+      document.getElementById("goProgressBtn").onclick = () => { state.screen = "progress"; render(); };
+    }
+
+    // =========================================================
+    // SCREEN 3: Study Mode (ONLY 🃏 Word Cards; Chinese ONLY when pressed)
+    // =========================================================
+    function renderStudyMode(container) {
+      const st = state.study;
+      const rec = getCurrentStudentRecord();
+      const item = VOCAB[st.cardIndex];
+      updateStudentProgress(recObj => addUnique(recObj.studiedIds, item.id));
+
+      container.innerHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>🃏 Word Cards 逐字精讀卡</h2>
+              <p class="panel-sub">Tap Pronounce to hear the word, check the syllables, and read the yellow clue!</p>
+            </div>
+            <span class="badge">Word ${st.cardIndex + 1} / ${VOCAB.length}</span>
+          </div>
+
+          <div class="spotlight-card">
+            <div class="sentence-row" style="align-items:center; margin-bottom:12px;">
+              <div>
+                <span class="badge">Word ${st.cardIndex + 1} / ${VOCAB.length}</span>
+                <span class="badge">adj.</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-accent btn-sm" id="cardSpeakWord" type="button">🔊 Pronounce</button>
+                ${renderSpeedControlsHtml()}
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-bottom:14px;">
+              <div class="pic-thumb" style="width:110px; height:84px;">${item.svg}</div>
+              <div>
+                <div style="font-size:1.45rem; margin-bottom:6px;">${renderSyllablesHtml(item)}</div>
+                <div style="font-size:0.92rem; color:var(--muted); font-weight:600;">${escapeHtml(item.word)}</div>
+              </div>
+            </div>
+
+            <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:11px 14px; margin-bottom:10px;">
+              <div class="sentence-row" style="align-items:center;">
+                <div>
+                  <div style="font-size:0.74rem; text-transform:uppercase; color:var(--muted); font-weight:800;">Meaning</div>
+                  <div style="font-weight:700; font-size:1.02rem;">${escapeHtml(item.meaning)}</div>
+                </div>
+                <button class="translate-btn ${st.showZh ? "open" : ""}" id="cardMeaningToggleZh" type="button">🌐 ${st.showZh ? "Hide" : "中文翻譯"}</button>
+              </div>
+              ${st.showZh ? `<div class="zh-box" style="margin-top:8px;">${escapeHtml(item.meaningZh)}</div>` : ""}
+            </div>
+
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+              <div class="sentence-row" style="margin-bottom:6px;">
+                <span style="font-size:0.74rem; text-transform:uppercase; color:var(--muted); font-weight:800;">Example (Yellow = Clue)</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <button class="btn btn-accent btn-sm" id="cardSpeakSent" type="button">💬 Read</button>
+                  <button class="translate-btn ${st.showZh ? "open" : ""}" id="cardToggleZh" type="button">🌐 ${st.showZh ? "Hide" : "中文翻譯"}</button>
+                </div>
+              </div>
+              <p style="font-size:1.02rem; line-height:1.6;"><strong>e.g.</strong> ${renderStudySentenceHtml(item)}</p>
+              ${st.showZh ? `<div class="zh-box">${escapeHtml(item.exampleZh)}</div>` : ""}
+            </div>
+
+            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-soft" id="cardPrevBtn" type="button" ${st.cardIndex === 0 ? "disabled" : ""}>← Previous</button>
+              <button class="btn btn-primary" id="cardNextBtn" type="button" ${st.cardIndex === VOCAB.length - 1 ? "disabled" : ""}>Next →</button>
+            </div>
+
+            <div class="word-dots">
+              ${VOCAB.map((v, i) => {
+                const status = rec ? computeWordStatus(rec, v.id) : "unstarted";
+                const cls = status === "mastered" ? "mastered" : status === "mistake" ? "mistake" : status === "learning" ? "learning" : "";
+                return `<button class="word-dot-btn ${cls} ${i === st.cardIndex ? "current" : ""}" data-jump-idx="${i}" type="button" title="${escapeHtml(v.word)}">${i + 1}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      bindSpeedControls(container);
+      document.getElementById("cardSpeakWord").onclick = () => speakText(item.word, state.speechRate);
+      document.getElementById("cardSpeakSent").onclick = () => speakText(getPlainSentence(item), state.speechRate);
+      document.getElementById("cardToggleZh").onclick = () => { st.showZh = !st.showZh; render(); };
+      document.getElementById("cardMeaningToggleZh").onclick = () => { st.showZh = !st.showZh; render(); };
+      document.getElementById("cardPrevBtn").onclick = () => { if (st.cardIndex > 0) { st.cardIndex--; st.showZh = false; render(); } };
+      document.getElementById("cardNextBtn").onclick = () => { if (st.cardIndex < VOCAB.length - 1) { st.cardIndex++; st.showZh = false; render(); } };
+      container.querySelectorAll("[data-jump-idx]").forEach(b => {
+        b.onclick = () => { st.cardIndex = Number(b.dataset.jumpIdx); st.showZh = false; render(); };
+      });
+    }
+
+    // =========================================================
+    // SCREEN 4: Practice Menu & Levels 1-3 + Mistake Booster
+    // =========================================================
+    function renderPracticeMenu(container) {
+      const rec = getCurrentStudentRecord();
+      const mistakeCount = rec ? (rec.mistakeIds || []).length : 0;
+
+      container.innerHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>🎮 Practice Mode · Choose a Level</h2>
+              <p class="panel-sub">Start at Level 1, or practise your mistake words.</p>
+            </div>
+          </div>
+
+          <div class="level-grid">
+            <button class="level-card" id="openLevel1" type="button">
+              <div>
+                <span class="level-badge lvl-1">Level 1 · Warm-up</span>
+                <h3 style="font-size:1.12rem; margin-bottom:6px;">🧩 Match Words</h3>
+                <p style="font-size:0.86rem; color:var(--muted);">Match each word with its picture and short A2 meaning.</p>
+              </div>
+              <div class="btn btn-success" style="width:100%;">Start Level 1 →</div>
+            </button>
+
+            <button class="level-card" id="openLevel2" type="button">
+              <div>
+                <span class="level-badge lvl-2">Level 2 · Listening</span>
+                <h3 style="font-size:1.12rem; margin-bottom:6px;">✍️ Spelling Dictation</h3>
+                <p style="font-size:0.86rem; color:var(--muted);">Listen to the word sound and type the correct spelling.</p>
+              </div>
+              <div class="btn btn-accent" style="width:100%;">Start Level 2 →</div>
+            </button>
+
+            <button class="level-card" id="openLevel3" type="button">
+              <div>
+                <span class="level-badge lvl-3">Level 3 · Challenge</span>
+                <h3 style="font-size:1.12rem; margin-bottom:6px;">📝 Sentence Blanks</h3>
+                <p style="font-size:0.86rem; color:var(--muted);">Use yellow clues and first-letter blanks to finish sentences.</p>
+              </div>
+              <div class="btn btn-primary" style="width:100%;">Start Level 3 →</div>
+            </button>
+
+            <button class="level-card mistake-card" id="openMistakes" type="button">
+              <div>
+                <span class="level-badge lvl-m">Mistake Booster · 錯題加強</span>
+                <h3 style="font-size:1.12rem; margin-bottom:6px;">🔥 Practise My Mistakes (${mistakeCount})</h3>
+                <p style="font-size:0.86rem; color:var(--muted);">
+                  ${mistakeCount > 0 ? `Review and re-test the ${mistakeCount} word(s) you missed before.` : "No mistakes right now! Do Level 2 or 3 first."}
+                </p>
+              </div>
+              <div class="btn btn-primary" style="width:100%;">Fix Mistakes →</div>
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById("openLevel1").onclick = () => { state.screen = "level-1"; render(); };
+      document.getElementById("openLevel2").onclick = () => { state.screen = "level-2"; render(); };
+      document.getElementById("openLevel3").onclick = () => { state.screen = "level-3"; render(); };
+      document.getElementById("openMistakes").onclick = () => { initMistakeBooster(); state.screen = "mistakes"; render(); };
+    }
+
+    function renderLevel1(container) {
+      const l1 = state.l1;
+      const totalPairs = l1.leftOrder.length;
+      const matchedCount = l1.matchedIds.size;
+      const roundDone = matchedCount === totalPairs;
+      const accuracy = l1.attempts > 0 ? Math.round(((l1.attempts - l1.mistakes) / l1.attempts) * 100) : 100;
+      const selectedWordObj = l1.selectedLeft ? VOCAB.find(v => v.id === l1.selectedLeft) : null;
+
+      container.innerHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>🧩 Level 1: Match Words 配對練習</h2>
+              <p class="panel-sub">Tap a word on the left, then tap its picture on the right.</p>
+            </div>
+            <div class="set-tabs">
+              ${MATCH_SETS.map((s, idx) => `
+                <button class="btn btn-sm ${l1.setIdx === idx ? "btn-primary" : "btn-soft"}" data-set="${idx}" type="button">
+                  ${l1.completedSets.has(idx) ? "✓ " : ""}${s.label}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="match-toolbar">
+            <div class="match-stats">
+              <span>✅ ${matchedCount} / ${totalPairs}</span>
+              <span>🎯 ${accuracy}%</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              ${renderSpeedControlsHtml()}
+              <button class="btn btn-sm btn-soft" id="l1ToggleMeaningBtn" type="button">${l1.showMeaning ? "🖼️ Picture + Meaning" : "🖼️ Picture Only"}</button>
+              <button class="btn btn-sm btn-soft" id="l1ShuffleBtn" type="button">🔀 Shuffle</button>
+            </div>
+          </div>
+
+          <div class="mobile-selection-hint">
+            ${selectedWordObj ? `Selected: "<strong>${escapeHtml(selectedWordObj.word)}</strong>" → Tap its picture below!` : `Tap any word or picture to start.`}
+          </div>
+
+          <div class="match-grid">
+            <div>
+              <div class="match-col-title">Words</div>
+              <div class="match-list">
+                ${l1.leftOrder.map(item => `
+                  <div class="match-card ${l1.matchedIds.has(item.id) ? "matched" : ""} ${l1.selectedLeft === item.id ? "selected" : ""} ${l1.wrongPair && l1.wrongPair.left === item.id ? "wrong" : ""}"
+                       data-side="left" data-id="${item.id}" role="button" tabindex="0">
+                    <div class="word-card-main">
+                      <div><span class="word-title">${escapeHtml(item.word)}</span></div>
+                      <button class="mini-speak-btn" type="button" data-speak="${escapeHtml(item.word)}">🔊</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div>
+              <div class="match-col-title">${l1.showMeaning ? "Picture & Meaning" : "Picture Only"}</div>
+              <div class="match-list">
+                ${l1.rightOrder.map(item => `
+                  <div class="match-card ${l1.matchedIds.has(item.id) ? "matched" : ""} ${l1.selectedRight === item.id ? "selected" : ""} ${l1.wrongPair && l1.wrongPair.right === item.id ? "wrong" : ""}"
+                       data-side="right" data-id="${item.id}" role="button" tabindex="0">
+                    <div class="pic-thumb">${item.svg}</div>
+                    <div class="meaning-text">${l1.showMeaning ? escapeHtml(item.meaning) : `<span style="color:var(--muted); font-style:italic;">Match by picture</span>`}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          ${roundDone ? `
+            <div class="round-complete-banner">
+              <div><strong style="color:#14532d;">🎉 ${MATCH_SETS[l1.setIdx].label} Complete!</strong> (${accuracy}%)</div>
+              ${l1.setIdx < MATCH_SETS.length - 1
+                ? `<button class="btn btn-success" id="l1NextSetBtn" type="button">Next Set →</button>`
+                : `<button class="btn btn-primary" id="l1GoL2Btn" type="button">Go to Level 2 →</button>`
+              }
+            </div>
+          ` : ""}
+        </div>
+      `;
+
+      bindSpeedControls(container);
+      container.querySelectorAll("[data-set]").forEach(b => { b.onclick = () => { initLevel1Set(Number(b.dataset.set)); render(); }; });
+      document.getElementById("l1ToggleMeaningBtn").onclick = () => { l1.showMeaning = !l1.showMeaning; render(); };
+      document.getElementById("l1ShuffleBtn").onclick = () => { initLevel1Set(l1.setIdx); render(); };
+      const nextSetBtn = document.getElementById("l1NextSetBtn");
+      if (nextSetBtn) nextSetBtn.onclick = () => { initLevel1Set(l1.setIdx + 1); render(); };
+      const goL2Btn = document.getElementById("l1GoL2Btn");
+      if (goL2Btn) goL2Btn.onclick = () => { state.screen = "level-2"; render(); };
+
+      container.querySelectorAll(".mini-speak-btn").forEach(btn => {
+        btn.addEventListener("click", e => { e.stopPropagation(); speakText(btn.dataset.speak, state.speechRate); });
+      });
+
+      container.querySelectorAll(".match-card").forEach(card => {
+        const handleSelect = () => {
+          const side = card.dataset.side, id = card.dataset.id;
+          if (l1.matchedIds.has(id) || l1.wrongPair) return;
+          playSFX("click");
+          if (side === "left") l1.selectedLeft = (l1.selectedLeft === id) ? null : id;
+          else l1.selectedRight = (l1.selectedRight === id) ? null : id;
+          if (l1.selectedLeft && l1.selectedRight) {
+            l1.attempts++;
+            if (l1.selectedLeft === l1.selectedRight) {
+              const matchedId = l1.selectedLeft;
+              l1.matchedIds.add(matchedId);
+              l1.selectedLeft = null; l1.selectedRight = null;
+              playSFX("correct");
+              updateStudentProgress(rec => {
+                addUnique(rec.matchedIds, matchedId);
+                if (l1.matchedIds.size === totalPairs) addUnique(rec.l1CompletedSets, l1.setIdx);
+              });
+              if (l1.matchedIds.size === totalPairs) l1.completedSets.add(l1.setIdx);
+              render();
+            } else {
+              const wrongLeft = l1.selectedLeft;
+              l1.mistakes++; l1.wrongPair = { left: l1.selectedLeft, right: l1.selectedRight };
+              updateStudentProgress(rec => addUnique(rec.mistakeIds, wrongLeft));
+              playSFX("wrong"); render();
+              setTimeout(() => { l1.wrongPair = null; l1.selectedLeft = null; l1.selectedRight = null; render(); }, 460);
+            }
+          } else render();
+        };
+        card.addEventListener("click", handleSelect);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleSelect(); } });
+      });
+    }
+
+    function renderLevel2(container) {
+      const l2 = state.l2;
+      if (l2.finished) {
+        const correct = l2.results.filter(r => r.isCorrect).length;
+        const total = l2.results.length;
+        const pct = total ? Math.round((correct / total) * 100) : 0;
+        const missed = l2.results.filter(r => !r.isCorrect).map(r => r.item);
+        container.innerHTML = `
+          <div class="panel">
+            <div class="practice-card">
+              <div style="text-align:center; margin-bottom:14px;">
+                <div style="font-size:2.2rem;">${pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "📝"}</div>
+                <h2 style="color:var(--primary-dark);">Level 2 Score: ${correct} / ${total} (${pct}%)</h2>
+              </div>
+              <div style="display:flex; justify-content:center; margin-bottom:10px;">${renderSpeedControlsHtml()}</div>
+              <div class="table-scroll">
+                <table class="summary-table">
+                  <thead><tr><th>#</th><th>Correct Spelling</th><th>Your Answer</th><th>Result</th></tr></thead>
+                  <tbody>
+                    ${l2.results.map((r, i) => `
+                      <tr>
+                        <td>${i + 1}</td>
+                        <td><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">${renderSyllablesHtml(r.item)}<button class="mini-speak-btn" style="width:32px;height:32px;" type="button" data-speak="${escapeHtml(r.item.word)}">🔊</button></div></td>
+                        <td>${escapeHtml(r.userAnswer)}</td>
+                        <td>${r.isCorrect ? `<span style="color:var(--success);font-weight:800;">✅</span>` : `<span style="color:var(--danger);font-weight:800;">❌</span>`}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                ${missed.length ? `<button class="btn btn-accent" id="l2RetryMissed" type="button">🔁 錯題重練 Retry Missed (${missed.length})</button>` : ""}
+                <button class="btn btn-soft" id="l2Restart" type="button">🔄 Restart</button>
+                <button class="btn btn-primary" id="l2GoL3" type="button">Go to Level 3 →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        bindSpeedControls(container);
+        container.querySelectorAll("[data-speak]").forEach(b => { b.onclick = () => speakText(b.dataset.speak, state.speechRate); });
+        const rm = document.getElementById("l2RetryMissed");
+        if (rm) rm.onclick = () => { initLevel2(missed); render(); };
+        document.getElementById("l2Restart").onclick = () => { initLevel2(VOCAB); render(); };
+        document.getElementById("l2GoL3").onclick = () => { state.screen = "level-3"; render(); };
+        return;
+      }
+
+      const item = l2.queue[l2.index];
+      const total = l2.queue.length;
+      const pct = Math.round(((l2.index + (l2.feedback ? 1 : 0)) / total) * 100);
+      const plainSentence = getPlainSentence(item);
+
+      container.innerHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>✍️ Level 2: Spelling Dictation 聽音串字</h2>
+              <p class="panel-sub">Click Play, listen carefully, and type the spelling.</p>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-sm ${l2.queueSize === "10" ? "btn-primary" : "btn-soft"}" id="l2Size10" type="button">Quick 10</button>
+              <button class="btn btn-sm ${l2.queueSize === "all" ? "btn-primary" : "btn-soft"}" id="l2SizeAll" type="button">All ${VOCAB.length}</button>
+              <span class="badge">Q ${l2.index + 1} / ${total}</span>
+            </div>
+          </div>
+
+          <div class="practice-card">
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+            <div class="sound-prompt-area">
+              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; align-items:center;">
+                <button class="sound-big-btn" id="l2PlayWord" type="button">🔊 Play Word</button>
+                ${renderSpeedControlsHtml()}
+              </div>
+              <div class="dictation-line">
+                <span>[🔊 sound] :</span>
+                <input type="text" id="l2Input" class="spelling-input" placeholder="______________" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" value="${escapeHtml(l2.inputVal)}" ${l2.feedback ? "disabled" : ""} />
+              </div>
+            </div>
+
+            ${!l2.feedback ? `
+              <div class="hint-strip">
+                <button class="btn btn-soft btn-sm" id="l2MeaningHint" type="button">💡 ${l2.showMeaningHint ? "Hide Meaning" : "Meaning Hint"}</button>
+                <button class="btn btn-soft btn-sm" id="l2LetterHint" type="button">🔤 ${l2.showLetterHint ? "Hide Letters" : "Letter Hint"}</button>
+                <button class="btn btn-soft btn-sm" id="l2HearSentence" type="button">💬 Hear Sentence</button>
+              </div>
+              ${(l2.showMeaningHint || l2.showLetterHint) ? `
+                <div class="hint-reveal-box">
+                  ${l2.showMeaningHint ? `<div><strong>Meaning:</strong> ${escapeHtml(item.meaning)} (${escapeHtml(item.meaningZh)})</div>` : ""}
+                  ${l2.showLetterHint ? `<div style="margin-top:4px;"><strong>Hint:</strong> ${escapeHtml(makeBlankClue(item.word))}</div>` : ""}
+                </div>
+              ` : ""}
+              <div style="text-align:center;"><button class="btn btn-primary" id="l2SubmitBtn" type="button">Check ✓</button></div>
+            ` : `
+              <div class="feedback-box ${l2.feedback.isCorrect ? "ok" : "err"}">
+                <div class="pic-thumb" style="width:68px;height:54px;">${item.svg}</div>
+                <div style="flex:1; min-width:200px;">
+                  <div style="font-weight:800; margin-bottom:6px;">${l2.feedback.isCorrect ? "✅ Correct!" : `❌ You typed "${escapeHtml(l2.feedback.userAnswer)}". Correct:`}</div>
+                  <div style="margin-bottom:8px;">${renderSyllablesHtml(item)}</div>
+                  <div class="sentence-row" style="font-size:0.9rem;">
+                    <div><strong>e.g.</strong> ${renderStudySentenceHtml(item)}</div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                      <button class="btn btn-accent btn-sm" id="l2ReadSentFb" type="button">💬 Read</button>
+                      <button class="translate-btn ${l2.showZh ? "open" : ""}" id="l2ToggleZh" type="button">🌐 ${l2.showZh ? "Hide" : "中文翻譯"}</button>
+                    </div>
+                  </div>
+                  ${l2.showZh ? `<div class="zh-box">${escapeHtml(item.exampleZh)}</div>` : ""}
+                </div>
+                <button class="btn ${l2.feedback.isCorrect ? "btn-success" : "btn-primary"}" id="l2NextBtn" type="button">${l2.index < total - 1 ? "Next →" : "Results →"}</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      bindSpeedControls(container);
+      document.getElementById("l2Size10").onclick = () => { l2.queueSize = "10"; initLevel2(VOCAB); render(); };
+      document.getElementById("l2SizeAll").onclick = () => { l2.queueSize = "all"; initLevel2(VOCAB); render(); };
+      document.getElementById("l2PlayWord").onclick = () => speakText(item.word, state.speechRate);
+
+      const inp = document.getElementById("l2Input");
+      if (!l2.feedback) {
+        inp.focus();
+        inp.addEventListener("input", e => { l2.inputVal = e.target.value; });
+        const submit = () => {
+          if (!l2.inputVal.trim()) { showToast("Type the spelling first!"); return; }
+          const ok = isAnswerMatch(l2.inputVal, item);
+          playSFX(ok ? "correct" : "wrong");
+          updateStudentProgress(rec => {
+            if (ok) addUnique(rec.dictationCorrectIds, item.id);
+            else addUnique(rec.mistakeIds, item.id);
+          });
+          l2.feedback = { isCorrect: ok, userAnswer: l2.inputVal.trim(), item };
+          l2.results.push(l2.feedback);
+          render();
+        };
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+        document.getElementById("l2MeaningHint").onclick = () => { l2.showMeaningHint = !l2.showMeaningHint; render(); };
+        document.getElementById("l2LetterHint").onclick = () => { l2.showLetterHint = !l2.showLetterHint; render(); };
+        document.getElementById("l2HearSentence").onclick = () => speakText(plainSentence, state.speechRate);
+        document.getElementById("l2SubmitBtn").onclick = submit;
+      } else {
+        document.getElementById("l2ReadSentFb").onclick = () => speakText(plainSentence, state.speechRate);
+        document.getElementById("l2ToggleZh").onclick = () => { l2.showZh = !l2.showZh; render(); };
+        const nb = document.getElementById("l2NextBtn");
+        nb.focus();
+        nb.onclick = () => {
+          if (l2.index < total - 1) {
+            l2.index++; l2.inputVal = ""; l2.showMeaningHint = false; l2.showLetterHint = false; l2.showZh = false; l2.feedback = null;
+            render();
+            speakText(l2.queue[l2.index].word, state.speechRate);
+          } else {
+            const pctScore = Math.round((l2.results.filter(r => r.isCorrect).length / l2.results.length) * 100);
+            updateStudentProgress(rec => { if (rec.l2BestPct === null || pctScore > rec.l2BestPct) rec.l2BestPct = pctScore; });
+            l2.finished = true; render();
+          }
+        };
+      }
+    }
+
+    function renderLevel3(container) {
+      const l3 = state.l3;
+      if (l3.finished) {
+        const correct = l3.results.filter(r => r.isCorrect).length;
+        const total = l3.results.length;
+        const pct = total ? Math.round((correct / total) * 100) : 0;
+        const missed = l3.results.filter(r => !r.isCorrect).map(r => r.item);
+        container.innerHTML = `
+          <div class="panel">
+            <div class="practice-card">
+              <div style="text-align:center; margin-bottom:14px;">
+                <div style="font-size:2.2rem;">${pct >= 80 ? "🏆" : pct >= 50 ? "👍" : "📝"}</div>
+                <h2 style="color:var(--primary-dark);">Level 3 Score: ${correct} / ${total} (${pct}%)</h2>
+              </div>
+              <div style="display:flex; justify-content:center; margin-bottom:10px;">${renderSpeedControlsHtml()}</div>
+              <div class="table-scroll">
+                <table class="summary-table">
+                  <thead><tr><th>#</th><th>Correct Answer</th><th>Your Answer</th><th>Result</th></tr></thead>
+                  <tbody>
+                    ${l3.results.map((r, i) => `
+                      <tr>
+                        <td>${i + 1}</td>
+                        <td><div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">${renderSyllablesHtml(r.item)}<button class="mini-speak-btn" style="width:32px;height:32px;" type="button" data-speak="${escapeHtml(r.item.word)}">🔊</button></div></td>
+                        <td>${escapeHtml(r.userAnswer)}</td>
+                        <td>${r.isCorrect ? `<span style="color:var(--success);font-weight:800;">✅</span>` : `<span style="color:var(--danger);font-weight:800;">❌</span>`}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                ${missed.length ? `<button class="btn btn-accent" id="l3RetryMissed" type="button">🔁 Retry Missed (${missed.length})</button>` : ""}
+                <button class="btn btn-primary" id="l3Restart" type="button">🔄 Restart</button>
+                <button class="btn btn-success" id="l3GoProgress" type="button">📊 See My Progress →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        bindSpeedControls(container);
+        container.querySelectorAll("[data-speak]").forEach(b => { b.onclick = () => speakText(b.dataset.speak, state.speechRate); });
+        const rm = document.getElementById("l3RetryMissed");
+        if (rm) rm.onclick = () => { initLevel3(missed); render(); };
+        document.getElementById("l3Restart").onclick = () => { initLevel3(VOCAB); render(); };
+        document.getElementById("l3GoProgress").onclick = () => { state.screen = "progress"; render(); };
+        return;
+      }
+
+      const item = l3.queue[l3.index];
+      const total = l3.queue.length;
+      const pct = Math.round(((l3.index + (l3.feedback ? 1 : 0)) / total) * 100);
+      const plainSentence = getPlainSentence(item);
+
+      container.innerHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>📝 Level 3: Sentence Blanks 句子填充</h2>
+              <p class="panel-sub">Use the <mark class="clue-highlight">yellow clue</mark> and first letter to type the full word.</p>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-sm ${l3.queueSize === "10" ? "btn-primary" : "btn-soft"}" id="l3Size10" type="button">Quick 10</button>
+              <button class="btn btn-sm ${l3.queueSize === "all" ? "btn-primary" : "btn-soft"}" id="l3SizeAll" type="button">All ${VOCAB.length}</button>
+              <span class="badge">Q ${l3.index + 1} / ${total}</span>
+            </div>
+          </div>
+
+          <div class="practice-card">
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+            <div class="blank-sentence-box">
+              <div class="sentence-row" style="margin-bottom:8px;">
+                <span style="font-size:0.74rem; text-transform:uppercase; color:var(--muted); font-weight:800;">Fill in the blank</span>
+                <button class="translate-btn ${l3.showZh ? "open" : ""}" id="l3ToggleZh" type="button">🌐 ${l3.showZh ? "Hide" : "中文翻譯"}</button>
+              </div>
+              <p style="font-size:1.08rem; line-height:1.65;">${renderBlankSentenceHtml(item)}</p>
+              ${l3.showZh ? `<div class="zh-box">${escapeHtml(item.exampleZh)}</div>` : ""}
+              <div class="dictation-line" style="margin-top:14px;">
+                <span>Answer:</span>
+                <input type="text" id="l3Input" class="spelling-input" placeholder="${escapeHtml(makeBlankClue(item.word))}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" value="${escapeHtml(l3.inputVal)}" ${l3.feedback ? "disabled" : ""} />
+              </div>
+            </div>
+
+            ${!l3.feedback ? `
+              <div class="hint-strip" style="align-items:center;">
+                <button class="btn btn-soft btn-sm" id="l3MeaningHint" type="button">💡 ${l3.showMeaningHint ? "Hide Meaning" : "Meaning Hint"}</button>
+                <button class="btn btn-soft btn-sm" id="l3HearWord" type="button">🔊 Hear Word</button>
+                ${renderSpeedControlsHtml()}
+              </div>
+              ${l3.showMeaningHint ? `<div class="hint-reveal-box"><strong>Meaning:</strong> ${escapeHtml(item.meaning)} (${escapeHtml(item.meaningZh)})</div>` : ""}
+              <div style="text-align:center;"><button class="btn btn-primary" id="l3SubmitBtn" type="button">Check ✓</button></div>
+            ` : `
+              <div class="feedback-box ${l3.feedback.isCorrect ? "ok" : "err"}">
+                <div class="pic-thumb" style="width:68px;height:54px;">${item.svg}</div>
+                <div style="flex:1; min-width:200px;">
+                  <div style="font-weight:800; margin-bottom:6px;">${l3.feedback.isCorrect ? "✅ Correct!" : `❌ You typed "${escapeHtml(l3.feedback.userAnswer)}". Correct:`}</div>
+                  <div style="margin-bottom:8px;">${renderSyllablesHtml(item)}</div>
+                  <div style="font-size:0.92rem; margin-bottom:8px;">${renderStudySentenceHtml(item)}</div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <button class="btn btn-accent btn-sm" id="l3ReadFull" type="button">💬 Read Sentence</button>
+                    ${renderSpeedControlsHtml()}
+                  </div>
+                </div>
+                <button class="btn ${l3.feedback.isCorrect ? "btn-success" : "btn-primary"}" id="l3NextBtn" type="button">${l3.index < total - 1 ? "Next →" : "Results →"}</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      bindSpeedControls(container);
+      document.getElementById("l3Size10").onclick = () => { l3.queueSize = "10"; initLevel3(VOCAB); render(); };
+      document.getElementById("l3SizeAll").onclick = () => { l3.queueSize = "all"; initLevel3(VOCAB); render(); };
+      document.getElementById("l3ToggleZh").onclick = () => { l3.showZh = !l3.showZh; render(); };
+
+      const inp = document.getElementById("l3Input");
+      if (!l3.feedback) {
+        inp.focus();
+        inp.addEventListener("input", e => { l3.inputVal = e.target.value; });
+        const submit = () => {
+          if (!l3.inputVal.trim()) { showToast("Type the full word!"); return; }
+          const ok = isAnswerMatch(l3.inputVal, item);
+          playSFX(ok ? "correct" : "wrong");
+          updateStudentProgress(rec => {
+            if (ok) addUnique(rec.blankCorrectIds, item.id);
+            else addUnique(rec.mistakeIds, item.id);
+          });
+          l3.feedback = { isCorrect: ok, userAnswer: l3.inputVal.trim(), item };
+          l3.results.push(l3.feedback);
+          render();
+        };
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+        document.getElementById("l3MeaningHint").onclick = () => { l3.showMeaningHint = !l3.showMeaningHint; render(); };
+        document.getElementById("l3HearWord").onclick = () => speakText(item.word, state.speechRate);
+        document.getElementById("l3SubmitBtn").onclick = submit;
+      } else {
+        document.getElementById("l3ReadFull").onclick = () => speakText(plainSentence, state.speechRate);
+        const nb = document.getElementById("l3NextBtn");
+        nb.focus();
+        nb.onclick = () => {
+          if (l3.index < total - 1) {
+            l3.index++; l3.inputVal = ""; l3.showMeaningHint = false; l3.showZh = false; l3.feedback = null;
+            render();
+          } else {
+            const pctScore = Math.round((l3.results.filter(r => r.isCorrect).length / l3.results.length) * 100);
+            updateStudentProgress(rec => { if (rec.l3BestPct === null || pctScore > rec.l3BestPct) rec.l3BestPct = pctScore; });
+            l3.finished = true; render();
+          }
+        };
+      }
+    }
+
+    // =========================================================
+    // SCREEN 5: Mistake Booster Practice (錯題加強練習)
+    // =========================================================
+    function renderMistakeBooster(container) {
+      const m = state.mistake;
+      if (m.queue.length === 0) {
+        container.innerHTML = `
+          <div class="panel">
+            <div class="practice-card" style="text-align:center;">
+              <div style="font-size:2.6rem; margin-bottom:8px;">🎉</div>
+              <h2 style="color:var(--success); margin-bottom:6px;">No Mistakes to Fix!</h2>
+              <p style="color:var(--muted); margin-bottom:16px;">You have 0 mistake words right now. Try Level 2 or Level 3 to test yourself more!</p>
+              <button class="btn btn-primary" id="mBackLevels" type="button">← Back to Practice Levels</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("mBackLevels").onclick = () => { state.screen = "practice-menu"; render(); };
+        return;
+      }
+
+      if (m.finished) {
+        const fixedCount = m.results.filter(r => r.isCorrect).length;
+        const stillWrong = m.results.filter(r => !r.isCorrect).map(r => r.item);
+        container.innerHTML = `
+          <div class="panel">
+            <div class="practice-card" style="text-align:center;">
+              <div style="font-size:2.4rem;">${stillWrong.length === 0 ? "🏆" : "💪"}</div>
+              <h2 style="color:var(--primary-dark); margin:6px 0;">Mistake Practice Done!</h2>
+              <p style="color:var(--muted); margin-bottom:14px;">
+                You fixed <strong>${fixedCount}</strong> word(s)!
+                ${stillWrong.length ? `${stillWrong.length} word(s) still need more practice.` : "All mistake words are cleared!"}
+              </p>
+              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                ${stillWrong.length ? `<button class="btn btn-primary" id="mRetryLeft" type="button">🔥 Practise ${stillWrong.length} Remaining</button>` : ""}
+                <button class="btn btn-success" id="mSeeProgress" type="button">📊 See My Progress →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        const rl = document.getElementById("mRetryLeft");
+        if (rl) rl.onclick = () => { initMistakeBooster(); render(); };
+        document.getElementById("mSeeProgress").onclick = () => { state.screen = "progress"; render(); };
+        return;
+      }
+
+      const item = m.queue[m.index];
+      const total = m.queue.length;
+      const pct = Math.round(((m.index + (m.feedback ? 1 : 0)) / total) * 100);
+      const plainSentence = getPlainSentence(item);
+
+      container.innerHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>🔥 Mistake Booster 錯題加強練習</h2>
+              <p class="panel-sub">Listen &amp; use the yellow clue to spell the word correctly. Getting it right clears the mistake!</p>
+            </div>
+            <span class="badge">Word ${m.index + 1} / ${total}</span>
+          </div>
+
+          <div class="practice-card">
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+
+            <div class="blank-sentence-box">
+              <div class="sentence-row" style="align-items:center; margin-bottom:10px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <button class="btn btn-accent btn-sm" id="mPlayWord" type="button">🔊 Hear Word</button>
+                  ${renderSpeedControlsHtml()}
+                </div>
+                <button class="translate-btn ${m.showZh ? "open" : ""}" id="mToggleZh" type="button">🌐 ${m.showZh ? "Hide" : "中文翻譯"}</button>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+                <div class="pic-thumb">${item.svg}</div>
+                <div style="font-size:0.95rem; font-weight:700;">Meaning: ${escapeHtml(item.meaning)}</div>
+              </div>
+
+              <p style="font-size:1.05rem; line-height:1.6;">${renderBlankSentenceHtml(item)}</p>
+              ${m.showZh ? `<div class="zh-box">${escapeHtml(item.meaningZh)} · ${escapeHtml(item.exampleZh)}</div>` : ""}
+
+              <div class="dictation-line" style="margin-top:14px;">
+                <span>Type spelling:</span>
+                <input type="text" id="mInput" class="spelling-input" placeholder="${escapeHtml(makeBlankClue(item.word))}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" value="${escapeHtml(m.inputVal)}" ${m.feedback ? "disabled" : ""} />
+              </div>
+            </div>
+
+            ${!m.feedback ? `
+              <div class="hint-strip">
+                <button class="btn btn-soft btn-sm" id="mShowSylBtn" type="button">🔤 ${m.showHint ? "Hide Syllables" : "Show Syllables Hint"}</button>
+              </div>
+              ${m.showHint ? `<div class="hint-reveal-box">${renderSyllablesHtml(item)}</div>` : ""}
+              <div style="text-align:center;"><button class="btn btn-primary" id="mSubmitBtn" type="button">Check ✓</button></div>
+            ` : `
+              <div class="feedback-box ${m.feedback.isCorrect ? "ok" : "err"}">
+                <div style="flex:1; min-width:200px;">
+                  <div style="font-weight:800; margin-bottom:6px;">
+                    ${m.feedback.isCorrect ? "✅ Fixed! Mistake cleared & synced!" : `❌ Not yet. Correct spelling:`}
+                  </div>
+                  <div style="margin-bottom:8px;">${renderSyllablesHtml(item)}</div>
+                  <button class="btn btn-accent btn-sm" id="mReadFull" type="button">💬 Read Sentence</button>
+                </div>
+                <button class="btn ${m.feedback.isCorrect ? "btn-success" : "btn-primary"}" id="mNextBtn" type="button">${m.index < total - 1 ? "Next →" : "Finish →"}</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      bindSpeedControls(container);
+      document.getElementById("mPlayWord").onclick = () => speakText(item.word, state.speechRate);
+      document.getElementById("mToggleZh").onclick = () => { m.showZh = !m.showZh; render(); };
+
+      const inp = document.getElementById("mInput");
+      if (!m.feedback) {
+        inp.focus();
+        inp.addEventListener("input", e => { m.inputVal = e.target.value; });
+        const submit = () => {
+          if (!m.inputVal.trim()) { showToast("Type the spelling first!"); return; }
+          const ok = isAnswerMatch(m.inputVal, item);
+          playSFX(ok ? "correct" : "wrong");
+          if (ok) {
+            updateStudentProgress(rec => {
+              removeItem(rec.mistakeIds, item.id);
+              addUnique(rec.dictationCorrectIds, item.id);
+            });
+          }
+          m.feedback = { isCorrect: ok, userAnswer: m.inputVal.trim(), item };
+          m.results.push(m.feedback);
+          render();
+        };
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+        document.getElementById("mShowSylBtn").onclick = () => { m.showHint = !m.showHint; render(); };
+        document.getElementById("mSubmitBtn").onclick = submit;
+      } else {
+        document.getElementById("mReadFull").onclick = () => speakText(plainSentence, state.speechRate);
+        const nb = document.getElementById("mNextBtn");
+        nb.focus();
+        nb.onclick = () => {
+          if (m.index < total - 1) {
+            m.index++; m.inputVal = ""; m.showHint = false; m.showZh = false; m.feedback = null;
+            render();
+          } else { m.finished = true; render(); }
+        };
+      }
+    }
+
+    // =========================================================
+    // SCREEN 6: A1-Friendly Student Progress Dashboard
+    // =========================================================
+    function renderStudentProgress(container) {
+      const rec = getCurrentStudentRecord();
+      const sum = computeStudentSummary(rec);
+
+      const radius = 48;
+      const circumference = 2 * Math.PI * radius;
+      const offset = circumference - (sum.masteryPct / 100) * circumference;
+
+      const bars = [
+        { title: "1. 👀 Look & Listen 溫習生字", explain: "Word cards you studied", val: sum.studiedCount, max: VOCAB.length, color: "#d97706" },
+        { title: "2. 🧩 Match Words 配對", explain: "Words matched in Level 1", val: sum.matchedCount, max: VOCAB.length, color: "#15803d" },
+        { title: "3. 🎧 Spell by Sound 聽音串字", explain: "Words spelled right in Level 2", val: sum.dictOkCount, max: VOCAB.length, color: "#2563eb" },
+        { title: "4. 📝 Fill Sentences 句子填充", explain: "Words filled right in Level 3", val: sum.blankOkCount, max: VOCAB.length, color: "#9b2c2c" }
+      ];
+
+      container.innerHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>📊 My Progress 我的學習成果</h2>
+              <p class="panel-sub">${escapeHtml(rec.studentId)} · ${escapeHtml(rec.name)} — See what you know and what to practise next!</p>
+            </div>
+          </div>
+
+          <div class="a1-banner">
+            <div>
+              <strong style="font-size:1.05rem; color:#9a3412;">
+                ${sum.mistake > 0
+                  ? `⚠️ You have ${sum.mistake} word(s) to fix! 你有 ${sum.mistake} 個錯題需要加強！`
+                  : sum.mastered === VOCAB.length
+                    ? `🏆 Amazing! You know all ${VOCAB.length} words! 全部掌握！`
+                    : `👍 Good job! Keep practising to learn all ${VOCAB.length} words.`
+                }
+              </strong>
+              <p style="font-size:0.86rem; color:#78350f; margin-top:2px;">
+                ${sum.mistake > 0
+                  ? "Tap the button to practise only your wrong words."
+                  : "Tap any yellow or white word below to study it."
+                }
+              </p>
+            </div>
+            ${sum.mistake > 0
+              ? `<button class="btn btn-accent" id="progFixMistakesBtn" type="button">🔥 Practise My Mistakes (${sum.mistake})</button>`
+              : `<button class="btn btn-accent" id="progGoStudyBtn" type="button">📖 Go to Study →</button>`
+            }
+          </div>
+
+          <div class="a1-traffic-grid">
+            <div class="traffic-card green">
+              <div class="traffic-title">🟢 Good! 已學會</div>
+              <div class="traffic-num" style="color:var(--success);">${sum.mastered}</div>
+              <div class="traffic-sub">Out of ${VOCAB.length} words</div>
+            </div>
+            <div class="traffic-card yellow">
+              <div class="traffic-title">🟡 Learning 學習中</div>
+              <div class="traffic-num" style="color:#b45309;">${sum.learning}</div>
+              <div class="traffic-sub">Need a bit more practice</div>
+            </div>
+            <div class="traffic-card red">
+              <div class="traffic-title">🔴 Fix Mistakes 錯題</div>
+              <div class="traffic-num" style="color:var(--danger);">${sum.mistake}</div>
+              <div class="traffic-sub">Words you got wrong</div>
+            </div>
+          </div>
+
+          <div class="viz-row">
+            <div class="viz-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+              <h3>My Total Progress 總進度</h3>
+              <svg width="132" height="132" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#f1e4d3" stroke-width="12"/>
+                <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#15803d" stroke-width="12"
+                  stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"
+                  stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                <text x="60" y="65" text-anchor="middle" font-size="22" font-weight="900" fill="#1e293b">${sum.masteryPct}%</text>
+              </svg>
+              <p style="font-size:0.84rem; color:var(--muted); margin-top:8px;">
+                Best Dictation: <strong>${rec.l2BestPct !== null ? rec.l2BestPct + "%" : "—"}</strong> ·
+                Best Blanks: <strong>${rec.l3BestPct !== null ? rec.l3BestPct + "%" : "—"}</strong>
+              </p>
+            </div>
+
+            <div class="viz-box">
+              <h3>My 4 Steps 四項練習進度</h3>
+              ${bars.map(b => {
+                const pct = Math.round((b.val / b.max) * 100);
+                return `
+                  <div class="bar-row">
+                    <div class="bar-head"><span>${b.title}</span><span>${b.val} / ${b.max}</span></div>
+                    <div class="bar-explain">${b.explain}</div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${b.color};"></div></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="viz-box">
+            <h3>All ${VOCAB.length} Words (Tap any word to hear &amp; study)</h3>
+            <div class="mastery-legend">
+              <span>🟢 Good (已學會)</span>
+              <span>🟡 Learning (學習中)</span>
+              <span>🔴 Fix Mistake (需重練)</span>
+              <span>⚪ New (未開始)</span>
+            </div>
+            <div class="mastery-grid">
+              ${VOCAB.map((v, idx) => {
+                const status = computeWordStatus(rec, v.id);
+                const icon = status === "mastered" ? "🟢" : status === "learning" ? "🟡" : status === "mistake" ? "🔴" : "⚪";
+                return `
+                  <button class="mastery-chip ${status}" data-jump-idx="${idx}" type="button">
+                    <span>${idx + 1}. ${escapeHtml(v.word)}</span>
+                    <span>${icon}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const fixBtn = document.getElementById("progFixMistakesBtn");
+      if (fixBtn) fixBtn.onclick = () => { initMistakeBooster(); state.screen = "mistakes"; render(); };
+      const studyBtn = document.getElementById("progGoStudyBtn");
+      if (studyBtn) studyBtn.onclick = () => { state.screen = "study"; render(); };
+
+      container.querySelectorAll("[data-jump-idx]").forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.jumpIdx);
+          const w = VOCAB[idx];
+          if (!w) return;
+          state.study.cardIndex = idx;
+          state.study.showZh = false;
+          state.screen = "study";
+          speakText(w.word, state.speechRate);
+          render();
+        };
+      });
+    }
+
+    // =========================================================
+    // 10. Global Events & Boot
+    // =========================================================
+    document.getElementById("sfxToggleBtn").addEventListener("click", (e) => {
+      state.sfxEnabled = !state.sfxEnabled;
+      e.target.textContent = state.sfxEnabled ? "🔊 SFX: On" : "🔇 SFX: Off";
+    });
+
+    document.getElementById("voiceSelect").addEventListener("change", (e) => {
+      state.selectedVoiceURI = e.target.value;
+      speakText("Spectacular", state.speechRate);
+    });
+
+    if (GOOGLE_SCRIPT_URL) setSyncBadge("☁️ Cloud Ready");
+    initLevel1Set(0);
+    initLevel2(VOCAB);
+    initLevel3(VOCAB);
+    render();
+  </script>
+</body>
+</html>
